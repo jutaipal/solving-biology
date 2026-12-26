@@ -1,6 +1,6 @@
 # Twenty-three problems
 
-> *Wir müssen wissen. Wir werden wissen.* — Hilbert, 1930
+> We must know. We shall know. — Hilbert, 1930
 
 Hilbert's 1900 list worked because each problem was stated so that a solution would be
 **recognisable**. That is the only property required here. A problem in this list must
@@ -185,7 +185,7 @@ problem rather than a scientific one.*
 ### P19. Surrogate validity
 Determine which measurable quantities in cells, organoids and animals predict human
 clinical outcome, and with what transfer error. Without this the ladder does not reach
-medicine at any level of lower-layer accuracy, and the campaign's Schwerpunkt depends
+medicine at any level of lower-layer accuracy, and the campaign's point of main effort depends
 on the answer.
 **Solved when:** for a stated set of surrogates and indications, transfer error is
 quantified prospectively against human outcome, including the cases where the surrogate

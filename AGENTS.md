@@ -54,7 +54,7 @@ The plan expects to be wrong. Specific, named places where it most likely is:
 - the layer decomposition itself ([P23](PROBLEMS.md#p23-decomposition-error)), which is a
   compression chosen by its authors and will probably be wrong in a way that presents as
   a layer stubbornly failing to solve;
-- the Schwerpunkt ([README](README.md) §6.3), which falls if surrogate validity fails;
+- the point of main effort ([README](README.md) §6.3), which falls if surrogate validity fails;
 - the assumption that criterion A is reachable at the upper layers at all, which
   [D01](DIRECTIVES/D01-sufficient-statistic.md) exists to test and may refute.
 

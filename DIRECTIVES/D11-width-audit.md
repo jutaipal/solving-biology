@@ -4,7 +4,7 @@
 
 ## 1. Why
 
-The campaign's Schwerpunkt rests on the claim that practice runs one to three orders of
+The campaign's point of main effort rests on the claim that practice runs one to three orders of
 magnitude narrower than cost-optimal at every layer. That claim is currently an author
 estimate, and if it is wrong the direction of main effort is wrong.
 
@@ -46,7 +46,7 @@ distribution that is certainly truncated.
 
 Claim C5 is refuted if the deficit is not roughly uniform — for instance if the lower
 layers are already near their optimum and only the clinical layer is narrow. That
-outcome does not weaken the plan; it relocates the Schwerpunkt, and would make
+outcome does not weaken the plan; it relocates the point of main effort, and would make
 [D10](D10-trial-width.md) the main effort rather than one directive among several.
 
 ## 7. Negative result

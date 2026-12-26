@@ -1,5 +1,13 @@
 # Solving biology
 
+> ## ⚠ Work in progress
+> A first draft of a campaign plan, not an executed programme. No directive has been
+> run. The cost inputs in §6 are order-of-magnitude estimates rather than quotes, the
+> status table in [TERRAIN.md](TERRAIN.md) is author assessment rather than literature
+> audit, and several claims are expected to be wrong in the specific places named in
+> [AGENTS.md](AGENTS.md). Every number here is provisional and the structure is still
+> moving.
+
 A campaign plan for converting biology and medicine into **predictable, engineerable
 science**, written to be executed by computational models and automated laboratories
 more capable than its authors.
@@ -10,7 +18,7 @@ first wide experiment it commissions.
 
 | Document | Level | Contents |
 |---|---|---|
-| [DOCTRINE.md](DOCTRINE.md) | 0–1 | command form, levels of abstraction, friction, fog, Schwerpunkt |
+| [DOCTRINE.md](DOCTRINE.md) | 0–1 | command form, levels of abstraction, friction, fog, point of main effort |
 | [TERRAIN.md](TERRAIN.md) | 2 | the ladder of maps that must exist, layer by layer, with current status |
 | [PROBLEMS.md](PROBLEMS.md) | 1–2 | 23 open problems, stated so that a solution is recognisable |
 | [DIRECTIVES/](DIRECTIVES/) | 4–5 | mission orders: intent, objective, falsifier, released freedoms |
@@ -106,7 +114,7 @@ it is a gap in built capacity, and this repository exists to name what must be b
 *Status: the right-hand column is author estimate, not literature audit. The audit is
 commissioned as [D11](DIRECTIVES/D11-width-audit.md), and the uniformity of the deficit
 — roughly two orders of magnitude at every layer — is the single most checkable claim
-in this repository. If the audit refutes it, §6 and the Schwerpunkt change.*
+in this repository. If the audit refutes it, §6 and the point of main effort change.*
 
 The Lean development behind the cycle–budget law is verified, but its only empirical
 demonstration is a 20-dimensional synthetic system. A demonstration on real biology at
@@ -119,7 +127,7 @@ Seven layers of map, from sequence to clinical outcome, in [TERRAIN.md](TERRAIN.
 The summary judgement: the lower layers approach criterion A and fail C; the upper
 layers fail all of them, and not mainly for want of reasoning.
 
-## 6. Schwerpunkt: where the effort concentrates
+## 6. Point of main effort: where the effort concentrates
 
 For a campaign paying $\alpha$ per cycle of wall-clock time and $\beta$ per parallel
 experimental unit, optimal width satisfies
@@ -166,7 +174,7 @@ years. Effort spent *converting slow narrow upper-layer questions into fast wide
 validated surrogates, parallel trial platforms, dense within-person designs — buys more
 than the same effort making the already-wide lower layers wider. *Falsified if surrogate
 validation ([D08](DIRECTIVES/D08-surrogate-validation.md)) fails, in which case
-upper-layer questions cannot be moved downward at any width and the Schwerpunkt moves to
+upper-layer questions cannot be moved downward at any width and the point of main effort moves to
 recruitment.*
 
 ## 7. Structural claims

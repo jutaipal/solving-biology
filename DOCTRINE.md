@@ -17,16 +17,55 @@ executor *how* to proceed can only subtract: it substitutes the author's weaker 
 for the executor's stronger one, and it discards the local information the executor
 will hold at execution time and the author never will.
 
-The same inversion has an exact precedent. Moltke the Elder commanded armies whose
-corps commanders had information he could not obtain within the latency of the
-telegraph, and he resolved it by issuing *directives* (`Weisungen`) stating the
-objective and the intent, while leaving the method to the recipient. The doctrine
-that grew from this is `Auftragstaktik`: assign the mission, withhold the method.
+### Command by intent
 
-> *Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen
-> mit der feindlichen Hauptmacht hinaus.* — Moltke, 1871
-> (No plan of operations reaches with any certainty beyond the first encounter with
-> the enemy's main force.)
+The same inversion has an exact precedent. Moltke the Elder commanded armies whose
+corps commanders held information he could not obtain within the latency of the
+telegraph. He resolved it by giving orders of a particular shape: each stated the
+objective to be reached and the intent behind it, then stopped, leaving the method to
+the officer on the spot. The doctrine that grew from this is **command by intent** —
+assign the mission, withhold the method.
+
+It is worth being exact about why this works, because the obvious reading of it is
+wrong. Command by intent is not vagueness, and it is not a polite way of admitting the
+author does not know what to do. It is *more* precise than a conventional order about
+the objective and about what would count as reaching it, and silent only about the
+route. Four claims carry it, and all four transfer to this campaign.
+
+1. **The executor holds information the author cannot.** The officer at the front sees
+   the ground; the commander sees a map drawn yesterday. An order fixing the method
+   substitutes the stale picture for the live one. Here the executor sees the result of
+   the first wide cycle, which the author of the directive, writing beforehand, cannot.
+
+2. **Intent survives what instruction does not.** When circumstances invalidate a task,
+   an executor told only *what* to do is stuck, and will either do something useless
+   correctly or stop. An executor told *why* can derive a new task that serves the same
+   purpose. This is the most valuable property of the form, and it is why every
+   directive here opens with a purpose from which a different objective could be
+   re-derived.
+
+3. **Specification is not free.** Every constraint imposed from above removes a degree
+   of freedom below. Where the author's model is the worse model, each added constraint
+   costs accuracy. Genuine prior knowledge cannot hurt when it is correctly integrated;
+   the damage comes from the rigidity with which it is injected, not from the
+   information it contains.
+
+4. **Discretion and responsibility travel together.** An executor free to choose the
+   method owns the outcome. One following a prescribed method owns nothing, and reports
+   compliance rather than result. Compliance reporting is the most expensive failure
+   available to a research campaign, because the next cycle is planned on it and the
+   failure is invisible until the plan has already been built on the report.
+
+The price is real and should be stated. Command by intent requires the objective and
+its falsifier to be unambiguous, since they are now carrying the whole weight that a
+detailed order would have spread across its instructions. A vague objective combined
+with a free method is not this doctrine; it is an abdication, and it produces activity
+that cannot be evaluated. Hence the insistence throughout this repository that every
+directive carry an accuracy threshold, a unit of independence, and the observation that
+would retire it.
+
+> No plan of operations reaches with any certainty beyond the first encounter with the
+> enemy's main force. — Moltke, 1871
 
 The experimental counterpart is exact and is the reason this repository is structured
 as directives rather than as a plan: no research plan reaches with any certainty
@@ -120,7 +159,7 @@ not a chosen aesthetic, and a domain with different gaps would yield a different
 | 0 | **Purpose** | permanent | — (stipulated) | [README](README.md) §1 |
 | 1 | **Criterion of solution** | decades | epistemology; assay reproducibility | [README](README.md) §2 |
 | 2 | **Terrain decomposition** — which maps must exist | ~decade | biology as currently known | [TERRAIN.md](TERRAIN.md) |
-| 3 | **Method form, Schwerpunkt and width allocation** | years | assay cost structure $\alpha/\beta$ | [README](README.md) §3, §6; [cycle_budget.py](cycle_budget.py) |
+| 3 | **Method form, point of main effort and width allocation** | years | assay cost structure $\alpha/\beta$ | [README](README.md) §3, §6; [cycle_budget.py](cycle_budget.py) |
 | 4 | **Campaign directive** — one objective with its falsifier | several cycles | the directive's author | [DIRECTIVES/](DIRECTIVES/) |
 | 5 | **Task** — the assay instantiation | one cycle | the laboratory | directive §Low what |
 | 6 | **Method** — design, model class, analysis | within cycle | the executing reasoner | *released; never specified here* |
@@ -144,7 +183,7 @@ existence. Low what should be expected not to survive its own first cycle.
 
 ## 3. Friction
 
-Clausewitz's `Friktion` is the difference between war on paper and war in fact: the
+Clausewitz's idea of friction is the difference between war on paper and war in fact: the
 accumulation of small, individually trivial, individually unforeseeable impediments
 that make the simple difficult. It is not error and not bad luck. It is the resistance
 of the medium, and it is the reason a plan executed exactly as written is already
@@ -189,11 +228,11 @@ ceiling, no quantity of data or intelligence will raise it, and the correct obje
 changes from trajectory prediction to **distributional** prediction. Distinguishing
 these two cases is cheaper than either, and must therefore come first.
 
-## 5. Schwerpunkt
+## 5. Point of main effort
 
-`Schwerpunkt` — the point of main effort, where force is concentrated at the expense
-of everywhere else. Concentration is only correct if the point is correctly chosen,
-and choosing it is the whole of strategy.
+The point of main effort is where force is concentrated at the expense of everywhere
+else. Concentration is only correct if the point is correctly chosen, and choosing it is
+the whole of strategy.
 
 This repository's reasoning about where to concentrate is in [README](README.md) §4
 and is derived rather than asserted: the optimal experimental width $w^*$ depends only

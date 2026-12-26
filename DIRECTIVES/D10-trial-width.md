@@ -66,7 +66,7 @@ allocation rule; interim analysis and stopping rules.
 not cost, convention or incentive — account for realised width. That is a likely outcome
 and a useful one: it converts a complaint about convention into a specific
 infrastructure target, and it would make recruitment capacity the campaign's clinical
-Schwerpunkt.
+point of main effort.
 
 ## 7. Negative result
 

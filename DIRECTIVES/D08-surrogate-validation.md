@@ -1,13 +1,13 @@
 # D08 — Surrogate validity
 
-**Phase 3. Problems: [P19](../PROBLEMS.md#p19-surrogate-validity). Tests the Schwerpunkt of [README](../README.md) §6.3. Status: not started.**
+**Phase 3. Problems: [P19](../PROBLEMS.md#p19-surrogate-validity). Tests the point of main effort of [README](../README.md) §6.3. Status: not started.**
 
 ## 1. Why
 
 The ladder does not reach medicine unless lower-layer measurements predict human
 outcomes. If they do, slow narrow clinical questions can be converted into fast wide
 laboratory ones and the campaign's direction of main effort is correct. If they do not,
-no amount of lower-layer accuracy helps and the Schwerpunkt moves to recruitment. No
+no amount of lower-layer accuracy helps and the point of main effort moves to recruitment. No
 claim in the plan is load-bearing in the way this one is.
 
 ## 2. High what
@@ -54,7 +54,7 @@ or across indications.
 
 ## 6. Falsifier
 
-The Schwerpunkt of §6.3 is refuted if transfer error for every available surrogate
+The point of main effort of §6.3 is refuted if transfer error for every available surrogate
 exceeds what a decision requires. In that case upper-layer questions cannot be moved
 downward at any width, the plan's main effort moves to
 [D10](D10-trial-width.md) and recruitment infrastructure, and §6.3 of the
