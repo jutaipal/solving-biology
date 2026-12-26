@@ -1,5 +1,5 @@
 ==============================================================================================
-Part 1/2: optimal width w* and cycles R* per layer
+Part 1/3: optimal width w* and cycles R* per layer
 (burn rate 1,000,000 per month; alpha = burn x cycle months)
 ==============================================================================================
 layer                               alpha/beta            w*      R*        B* totalclosed=brute
@@ -27,7 +27,7 @@ L6 whole-animal in vivo                1.714e+04            2234           314.3
 L7 human randomised arm                     1434           206.4           33.88
 
 ==============================================================================================
-Part 2/2: balanced width versus random unequal schedules at matched (R, B)
+Part 2/3: balanced width versus random unequal schedules at matched (R, B)
 ==============================================================================================
    R         B     balanced capacity       best random   random wins
 ----------------------------------------------------------------------------------------------
@@ -38,4 +38,22 @@ Part 2/2: balanced width versus random unequal schedules at matched (R, B)
   10      1000           1.10462e+20       7.89325e+19             0
 ----------------------------------------------------------------------------------------------
 schedules beating balanced, out of 100,000 draws: 0
+
+==============================================================================================
+Part 3/3: cycle yield — what a failed experiment does to the optimum
+A cycle yields interpretable information with probability y; a failed cycle
+still costs f_alpha of the cycle cost and f_beta of the per-unit cost.
+==============================================================================================
+layer: L4 Perturb-seq cell phenotype
+scenario                                         a/b eff            w*      R*    cost x
+----------------------------------------------------------------------------------------------
+every cycle delivers (y=1)                         4e+06     3.407e+05    1.81      1.00
+half fail, time and reagents both lost             4e+06     3.407e+05    1.81      2.00
+half fail, caught early, reagents saved        6.667e+06      5.46e+05    1.74      1.92
+half fail, time mostly saved, reagents lost       2.6e+06     2.292e+05    1.87      1.35
+four in five fail, both lost                       4e+06     3.407e+05    1.81      5.00
+----------------------------------------------------------------------------------------------
+Symmetric failure scales the bill and leaves w* and R* untouched: the 1/y
+factor cancels from the ratio. Only asymmetric failure moves the optimum.
+closed form vs brute force on yield-adjusted cost, worst relative gap: 2.64e-04
 same seed reproduces: True; different seed differs: True

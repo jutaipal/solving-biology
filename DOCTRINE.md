@@ -314,6 +314,85 @@ would mislead if it encouraged treating the terrain as something that responds. 
 being fought is the cost of measurement and the limits of what can be observed, neither
 of which has intentions.
 
+### 8.1 No adversary, and therefore no warning
+
+An indifferent terrain cannot be defeated. Nothing concedes, nothing retreats, and there
+is no point at which the unknown decides the cost is too high. But the same indifference
+is the largest advantage available: the terrain does not adapt to the method, does not
+conceal, does not counter a design or learn from the last cycle. Clausewitz's apparatus
+exists because an enemy gets a vote; remove the vote and most of it falls away, which is
+why the cycle–budget law carries more of this plan than any borrowed idea does.
+
+The symmetry is the half that is easy to miss. **No adversary also means no warning.**
+Science is not permitted an oracle — no sign appears to say that the next five years will
+be spent on nothing. The substitute is built rather than given: a falsifier, written in
+advance, is the only caution a campaign ever receives, and that is why every directive
+carries one as a required field rather than as good practice.
+
+### 8.2 Conquest is monotone, and four things trigger re-planning
+
+Unknown converts to known, and unlike ground in a war it stays converted. A question
+resolved is permanently off the board, which makes the terrain status table a record of
+the current front line rather than a snapshot.
+
+Because of that, a plan here goes stale for reasons Moltke's did not. His died on contact
+with resistance. This one dies on contact with *outcomes of every kind*, and three of the
+four triggers below are not setbacks at all. A campaign that re-plans only when something
+goes wrong will miss most of them.
+
+| Trigger | What changed | What it changes in the plan |
+|---|---|---|
+| **Resolution** | A question is answered | The objective moves, because this ground is now taken; $N$ shrinks permanently |
+| **Powered null** | A question is answered negatively, with adequate detection probability | A bound is established — still ground taken, just negative. The layer's objective may become distributional |
+| **Failure** | The assay returned nothing interpretable | Nothing was learned about the terrain, only about the apparatus. This is friction, not fog: capability is lower than assumed |
+| **New method** | The cost of learning something *somewhere* collapsed | Not a result at all. $\alpha/\beta$ changes locally, re-ordering which ground to take next, not only how wide to go |
+
+Two of these need care.
+
+**Failure and powered null are routinely conflated, and the conflation corrupts the
+record.** The discriminator is detection probability under the alternative (F23). A null
+with power is information; a null without it is an apparatus report. Writing the second up
+as the first produces a bound that is simply wrong, and the next campaign inherits it.
+
+**The new-method trigger has an uncomfortable implication.** If ground taken is permanent
+and a method has just made some region cheap, the rational move is often to work on what
+became cheap rather than on what matters most. Taken alone that decays into a field full of
+cheap irrelevant answers. The guard is already the level structure of §2.3: a capability
+change rewrites level 5 and never levels 1 or 2. The objective is fixed; the path is free.
+
+### 8.3 What failure costs, and what it does not change
+
+The natural assumption — that a low cycle yield behaves like a higher cycle cost and so
+argues for wider batches — is wrong, and [cycle_budget.py](cycle_budget.py) Part 3 shows
+why. If a cycle yields information with probability $y$, and a failed cycle wastes a
+fraction $f_\alpha$ of the cycle cost and $f_\beta$ of the per-unit cost, then reaching $R$
+informative cycles takes $R/y$ attempts and
+
+```math
+\left(\frac{\alpha}{\beta}\right)_{\text{eff}} = \frac{\alpha}{\beta}\cdot\frac{y + (1-y)f_\alpha}{y + (1-y)f_\beta}
+```
+
+The $1/y$ scales both terms and cancels from the ratio. **When failure wastes time and
+reagents alike, yield changes the bill and leaves the optimal width and cycle count
+exactly where they were** — at half yield, twice the cost and the same $w^\star$. The
+optimum moves only when failure is *asymmetric*: failures caught early enough to save
+reagents argue for wider batches, failures that burn reagents but little time argue for
+narrower ones.
+
+The operational consequence is that "improve our success rate" and "change our batch size"
+are answers to different questions, and a campaign that responds to a poor yield by
+resizing its batches has misdiagnosed it.
+
+### 8.4 The exception that fights back
+
+Evolution is the one terrain in this plan that is genuinely adversarial. Pathogens and
+tumours adapt to the intervention, respond to the strategy used against them, and recover
+ground that was taken. Resistance is conquest reversed, which nothing else here can do.
+
+At exactly the point where medicine matters most, the opponent becomes real, and the
+borrowed apparatus — reserves, sequencing of effort, denying the adversary time to adapt —
+stops being analogy and starts being the correct model.
+
 ---
 
 ## References

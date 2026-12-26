@@ -19,6 +19,8 @@ This script does three things:
   3. Monte Carlo check that balanced width beats unequal ("wedge") schedules at the
      same (R, B), which is the numerical counterpart of the Lean theorem
      `wedge_never_optimal_any_concave_I`. Fixed seed; reproducibility asserted.
+  4. Cycle yield: what happens when a fraction of cycles fail outright and buy no
+     information. The result is not the obvious one — see `effective_ratio`.
 
 Pure standard library. No arguments. Run:  python3 bio_medicine/cycle_budget.py
 """
@@ -108,6 +110,33 @@ def brute_force_optimum(N, alpha, beta, r_max=400.0, steps=400_000):
     return best_R, best_J
 
 
+def effective_ratio(alpha, beta, y, f_alpha, f_beta):
+    """Effective alpha/beta once a fraction (1 - y) of cycles yield nothing.
+
+    A cycle yields interpretable information with probability y. A failed cycle still
+    costs a fraction f_alpha of the cycle (time) cost and f_beta of the per-unit
+    (reagent) cost. Reaching R informative cycles takes R/y attempts, so
+
+        J(R) = (R/y) * { alpha*[y + (1-y)f_alpha] + beta*(N**(1/R) - 1)*[y + (1-y)f_beta] }
+
+    which is the original functional form with
+
+        alpha_eff = alpha*[y + (1-y)f_alpha]/y,   beta_eff = beta*[y + (1-y)f_beta]/y.
+
+    Note what follows: the 1/y scales both terms and cancels from the ratio. When failure
+    wastes time and reagents alike (f_alpha == f_beta), yield changes the bill and not the
+    optimum. The optimum moves only when failure is ASYMMETRIC.
+    """
+    a_eff = alpha * (y + (1.0 - y) * f_alpha) / y
+    b_eff = beta * (y + (1.0 - y) * f_beta) / y
+    return a_eff, b_eff, a_eff / b_eff
+
+
+def total_cost_with_yield(R, N, alpha, beta, y, f_alpha, f_beta):
+    a_eff, b_eff, _ = effective_ratio(alpha, beta, y, f_alpha, f_beta)
+    return total_cost(R, N, a_eff, b_eff)
+
+
 def wedge_monte_carlo(R, B, seed, trials=20_000):
     """Compare balanced widths against random unequal splits at the same (R, B).
 
@@ -134,7 +163,7 @@ def wedge_monte_carlo(R, B, seed, trials=20_000):
 
 def main():
     print("=" * 94)
-    print("Part 1/2: optimal width w* and cycles R* per layer")
+    print("Part 1/3: optimal width w* and cycles R* per layer")
     print(f"(burn rate {BURN_PER_MONTH:,.0f} per month; alpha = burn x cycle months)")
     print("=" * 94)
     header = (f"{'layer':<32}{'alpha/beta':>14}{'w*':>14}{'R*':>8}"
@@ -179,7 +208,7 @@ def main():
 
     print()
     print("=" * 94)
-    print("Part 2/2: balanced width versus random unequal schedules at matched (R, B)")
+    print("Part 2/3: balanced width versus random unequal schedules at matched (R, B)")
     print("=" * 94)
     print(f"{'R':>4}{'B':>10}{'balanced capacity':>22}{'best random':>18}"
           f"{'random wins':>14}")
@@ -192,6 +221,45 @@ def main():
         print(f"{R:>4}{B:>10}{bal:>22.6g}{rnd:>18.6g}{wins:>14}")
     print("-" * 94)
     print(f"schedules beating balanced, out of 100,000 draws: {total_wins}")
+
+    print()
+    print("=" * 94)
+    print("Part 3/3: cycle yield — what a failed experiment does to the optimum")
+    print("A cycle yields interpretable information with probability y; a failed cycle")
+    print("still costs f_alpha of the cycle cost and f_beta of the per-unit cost.")
+    print("=" * 94)
+    name, months, beta, N = LAYERS[3]          # L4, mid-range costs
+    alpha = BURN_PER_MONTH * months
+    print(f"layer: {name}")
+    print(f"{'scenario':<42}{'a/b eff':>14}{'w*':>14}{'R*':>8}{'cost x':>10}")
+    print("-" * 94)
+    base_J = None
+    for label, y, fa, fb in [
+        ("every cycle delivers (y=1)",                  1.0, 1.0, 1.0),
+        ("half fail, time and reagents both lost",      0.5, 1.0, 1.0),
+        ("half fail, caught early, reagents saved",      0.5, 1.0, 0.2),
+        ("half fail, time mostly saved, reagents lost",  0.5, 0.3, 1.0),
+        ("four in five fail, both lost",                 0.2, 1.0, 1.0),
+    ]:
+        a_eff, b_eff, ratio = effective_ratio(alpha, beta, y, fa, fb)
+        w = w_star_closed_form(ratio)
+        R = math.log(N) / math.log(w + 1.0)
+        J = total_cost(R, N, a_eff, b_eff)
+        if base_J is None:
+            base_J = J
+        print(f"{label:<42}{ratio:>14.4g}{w:>14.4g}{R:>8.2f}{J / base_J:>10.2f}")
+    print("-" * 94)
+    print("Symmetric failure scales the bill and leaves w* and R* untouched: the 1/y")
+    print("factor cancels from the ratio. Only asymmetric failure moves the optimum.")
+
+    # Independent check: brute force on the yield-adjusted cost must match the closed form.
+    worst = 0.0
+    for y, fa, fb in [(0.5, 1.0, 0.2), (0.5, 0.3, 1.0), (0.2, 1.0, 1.0), (0.7, 0.5, 0.9)]:
+        a_eff, b_eff, ratio = effective_ratio(alpha, beta, y, fa, fb)
+        R_cf = math.log(N) / math.log(w_star_closed_form(ratio) + 1.0)
+        R_bf, _ = brute_force_optimum(N, a_eff, b_eff)
+        worst = max(worst, abs(R_bf - R_cf) / R_cf)
+    print(f"closed form vs brute force on yield-adjusted cost, worst relative gap: {worst:.2e}")
 
     # Reproducibility: same seed must give the identical result.
     a = wedge_monte_carlo(4, 100, seed)
