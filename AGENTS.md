@@ -1,0 +1,68 @@
+# Instructions for agents working in this repository
+
+The reasoning protocol that governs work done under this plan is
+[jutaipal/reasoning_helper/AGENTS.md](https://github.com/jutaipal/reasoning_helper/blob/main/AGENTS.md)
+and is not duplicated here. What follows applies in addition to it, and concerns the
+form of this repository rather than the conduct of reasoning.
+
+## Before editing
+
+Read [DOCTRINE.md](DOCTRINE.md) §2 and §7. The repository has a level structure, every
+file sits at a level, and a sentence written at the wrong level is a defect even when
+it is true.
+
+## Rules of form
+
+1. **Never write level 6.** Design, model class, abstraction mechanism, ranking function
+   and analysis are released to the executor. A commit specifying them is reverted, not
+   improved.
+2. **Apply the means test to every sentence added.** A sentence naming a technology,
+   species, cohort size, instrument, institution or cost belongs in a *Low what* section
+   and must carry its recognition conditions for replacement. Elsewhere it is misplaced.
+3. **Every directive states what it releases.** A directive that cannot name its released
+   degrees of freedom is over-specified. This is the most frequently violated rule and
+   the one worth checking first.
+4. **No dates.** A date is low what asserted at a level that cannot support it. This
+   includes phrases that imply one.
+5. **Label claim status.** *Proven*, *derived under stated assumptions*, *author
+   estimate*, *conjecture*, *open*. An unlabelled claim reads as established and the
+   repository contains few established things.
+6. **Falsifiers are binding.** Every directive and every structural claim carries the
+   observation that would retire it. A claim without one is removed rather than defended.
+7. **Negative results are deliverables.** A directive whose failure produces nothing
+   cannot inform the next cycle, which is the only reason to run cycles.
+
+## Recording results
+
+Edit a directive **in place** to carry its result. Do not replace it. What was expected
+must remain legible beside what was found, because the comparison is the campaign's only
+record of its own calibration, and a repository that silently rewrites its expectations
+after the fact cannot measure how wrong it was.
+
+Update the status table in [DIRECTIVES/README.md](DIRECTIVES/README.md) in the same
+commit. Where a result bears on a structural claim in [README](README.md) §7 or on a
+problem in [PROBLEMS.md](PROBLEMS.md), update those too — a result that contradicts C1
+through C5 and leaves the claim standing is the failure this repository is organised to
+prevent.
+
+## On revising the plan
+
+The plan expects to be wrong. Specific, named places where it most likely is:
+
+- the uniformity of the width deficit (C5), which is an estimate and is audited by
+  [D11](DIRECTIVES/D11-width-audit.md);
+- the layer decomposition itself ([P23](PROBLEMS.md#p23-decomposition-error)), which is a
+  compression chosen by its authors and will probably be wrong in a way that presents as
+  a layer stubbornly failing to solve;
+- the Schwerpunkt ([README](README.md) §6.3), which falls if surrogate validity fails;
+- the assumption that criterion A is reachable at the upper layers at all, which
+  [D01](DIRECTIVES/D01-sufficient-statistic.md) exists to test and may refute.
+
+Revising the plan on evidence is the intended use. Revising it to preserve its
+conclusions is not. Where a revision weakens a claim, say which observation forced it.
+
+## Status
+
+Nothing in this repository has been executed. Every status field reads *not started*,
+and a reader who finds otherwise should check that the result is recorded in the
+directive and not only in the table.

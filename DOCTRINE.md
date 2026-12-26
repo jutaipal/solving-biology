@@ -1,0 +1,243 @@
+# Doctrine
+
+How instructions in this repository are written, and why they are written that way.
+
+This document is about *command form*, not biology. The biology is in
+[TERRAIN.md](TERRAIN.md), the objectives in [DIRECTIVES/](DIRECTIVES/), the unsolved
+questions in [PROBLEMS.md](PROBLEMS.md).
+
+---
+
+## 1. The problem of instructing a more capable executor
+
+Every instruction in this repository is addressed to an executor assumed to reason
+better than its author, and to a laboratory assumed to run experiments its author
+cannot. This inverts the normal direction of specification. A plan that tells such an
+executor *how* to proceed can only subtract: it substitutes the author's weaker model
+for the executor's stronger one, and it discards the local information the executor
+will hold at execution time and the author never will.
+
+The same inversion has an exact precedent. Moltke the Elder commanded armies whose
+corps commanders had information he could not obtain within the latency of the
+telegraph, and he resolved it by issuing *directives* (`Weisungen`) stating the
+objective and the intent, while leaving the method to the recipient. The doctrine
+that grew from this is `Auftragstaktik`: assign the mission, withhold the method.
+
+> *Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen
+> mit der feindlichen Hauptmacht hinaus.* — Moltke, 1871
+> (No plan of operations reaches with any certainty beyond the first encounter with
+> the enemy's main force.)
+
+The experimental counterpart is exact and is the reason this repository is structured
+as directives rather than as a plan: no research plan reaches with any certainty
+beyond the first wide experiment it commissions. The wide experiment is commissioned
+precisely because its result cannot be predicted; if it could, it would not be worth
+running. A plan whose later stages are specified in detail is therefore making a claim
+it has itself denied.
+
+**Consequence.** Specification stops at the point where the next cycle's result would
+determine the answer. Beyond that point the repository specifies *recognition
+conditions* — what the executor should look for, and what it should do in each case —
+rather than actions.
+
+**Form is not instantiation.** Withholding the method does not mean withholding the
+*kind* of method. That the approach must be wide, active and self-abstracting follows
+from the cost structure of the terrain and from the compressibility of the systems
+involved, and is fixed at level 3; it costs a handful of bits. Which design matrix,
+model class, abstraction mechanism, ranking function or analysis realises that form is
+released entirely, because fixing it would substitute a weaker model for a stronger one.
+The distinction matters here more than in war: the hard part of this campaign is
+precisely the *how*, and the reason it is not written down is that it is hard, not that
+it is unimportant.
+
+---
+
+## 2. Levels of abstraction: a derived hierarchy, not an asserted one
+
+The familiar triple *why / what / how* appears to name three levels. It does not. It
+is a **width-3 window** over a single relation — *is a means to* — holding over a
+directed acyclic graph of arbitrary depth. Every node's *what* is its parent's *how*
+and its child's *why*. The triple is indexical, like *here* and *there*: it labels
+position relative to the speaker, not structure in the world. Three words suffice
+because no agent needs a wider window — one level up to re-derive its task if
+circumstances invalidate it, one level down to assign it. This is Moltke's rule that
+orders extend one level down only, and no further.
+
+### 2.1 The principled form
+
+A level is a **constraint set**. The hierarchy is a nested sequence
+
+$$C_0 \subset C_1 \subset C_2 \subset \cdots \subset C_n$$
+
+where each level inherits its predecessor's constraints, **adds** some, and
+**releases** the remainder as degrees of freedom. Then:
+
+| Indexical word | Formal content |
+|---|---|
+| **why** | the constraints inherited, $C_{i-1}$ |
+| **what** | the constraints this level adds, $C_i \setminus C_{i-1}$ |
+| **how** | the degrees of freedom released to the level below |
+
+This form has no depth limit and needs no new vocabulary per level. It also makes the
+information content of a level measurable: a level's content is the number of bits it
+adds.
+
+### 2.2 Where a level boundary is real
+
+Levels are not arbitrary slices of a continuum. A boundary exists where **both**
+conditions hold:
+
+1. **Timescale separation.** The two candidate levels have distinct lifetimes — the
+   duration for which their specification stays valid. Equal lifetimes mean one level,
+   not two.
+2. **Information locality.** The lower agent holds knowledge the upper agent does not
+   and cannot cheaply receive. Without asymmetry there is nothing to delegate.
+
+Two failure modes follow directly, and both are observable:
+
+- **A level that adds no bits** is a restatement. It contributes only latency and
+  distortion. In command this is the staff layer that paraphrases; in modelling it is
+  the verbal concept that relabels without predicting.
+- **A level that adds too many bits** over-constrains. It denies the executor the use
+  of local knowledge, which is the failure Sutton identified: a hand-built prior that
+  rigidly constrains a learner rather than informing it. Prior knowledge cannot hurt
+  when correctly integrated; the damage comes from the rigidity of the injection, not
+  from the information.
+
+**Design rule.** A well-formed level adds the fewest bits consistent with
+coordination. Every directive in this repository must state what it inherits, what it
+adds, and what it releases. **A directive that cannot name what it releases is
+over-specified and must be rewritten.**
+
+### 2.3 The seven levels of this repository
+
+Applying both criteria of §2.2 to this domain yields seven levels. The count is
+derived from the timescale gaps and information asymmetries actually present; it is
+not a chosen aesthetic, and a domain with different gaps would yield a different count.
+
+| # | Level | Lifetime | Who holds the decisive information | Where it lives |
+|---|---|---|---|---|
+| 0 | **Purpose** | permanent | — (stipulated) | [README](README.md) §1 |
+| 1 | **Criterion of solution** | decades | epistemology; assay reproducibility | [README](README.md) §2 |
+| 2 | **Terrain decomposition** — which maps must exist | ~decade | biology as currently known | [TERRAIN.md](TERRAIN.md) |
+| 3 | **Method form, Schwerpunkt and width allocation** | years | assay cost structure $\alpha/\beta$ | [README](README.md) §3, §6; [cycle_budget.py](cycle_budget.py) |
+| 4 | **Campaign directive** — one objective with its falsifier | several cycles | the directive's author | [DIRECTIVES/](DIRECTIVES/) |
+| 5 | **Task** — the assay instantiation | one cycle | the laboratory | directive §Low what |
+| 6 | **Method** — design, model class, analysis | within cycle | the executing reasoner | *released; never specified here* |
+
+Levels 0–3 are binding on everything below. Level 4 is binding until its own falsifier
+fires. Level 5 is expected to be discarded and rewritten after each cycle. Level 6 is
+never written in this repository at all; a commit that specifies it is a defect.
+
+### 2.4 The discriminator
+
+A sentence belongs to **low what** (level 5) or below if it names a *means*: a
+technology, a species, a cohort size, an instrument, an institution, or a cost. A
+**high what** (levels 1–4) names only an estimand, a domain of validity, and an
+accuracy threshold. This test is mechanical and should be applied to every sentence
+added to this repository.
+
+High what, correctly written, survives the replacement of every technology now in
+existence. Low what should be expected not to survive its own first cycle.
+
+---
+
+## 3. Friction
+
+Clausewitz's `Friktion` is the difference between war on paper and war in fact: the
+accumulation of small, individually trivial, individually unforeseeable impediments
+that make the simple difficult. It is not error and not bad luck. It is the resistance
+of the medium, and it is the reason a plan executed exactly as written is already
+evidence that the plan was not ambitious enough to encounter the medium at all.
+
+Experimental friction, with the corresponding failure mode from
+[reasoning_helper/FAILURE_MODES.md](https://github.com/jutaipal/reasoning_helper/blob/main/FAILURE_MODES.md):
+
+| Friction | Effect | Failure mode |
+|---|---|---|
+| Batch and plate structure | apparent effects that track processing order | F08, F13 |
+| Reagent lot and cell line drift | prospective validation fails for non-biological reasons | F40 |
+| Shared provenance between "independent" splits | inflated held-out performance | F17 |
+| Selection into the dataset | association created by inclusion, not by biology | F11, F35 |
+| Adaptive analysis over the same data | selected noise reported as signal | F16 |
+| Assay reproducibility ceiling | an accuracy target that no model can reach | F09, F23 |
+| Publication and reporting selection | a literature that misrepresents its own base rate | F12 |
+
+**Doctrine.** Friction is budgeted, not deplored. Every directive states the
+reproducibility ceiling of its assay, because a model cannot be required to predict
+better than the measurement repeats; and every directive names the unit of
+independence, because that unit — not the row count — sets the real sample size.
+
+## 4. Fog
+
+Clausewitz's fog is incomplete information about the present, as distinct from
+uncertainty about the future. Its biological form is **latent state**: the molecular
+configuration of a living cell cannot be read without destroying it, so for any
+non-destructive measurement there is state that is present, causally relevant, and
+unobserved.
+
+Fog is not a nuisance here. It determines whether a layer is solvable at all, and the
+question it raises is the first question in [PROBLEMS.md](PROBLEMS.md):
+
+> For a given layer, does there exist an **observable sufficient statistic** — a
+> quantity measurable without destroying the system, conditioning on which renders the
+> outcome independent of the unobserved state?
+
+If one exists, the layer is solvable with enough wide data and the only remaining
+questions are cost. If none exists, the layer is capped below the reproducibility
+ceiling, no quantity of data or intelligence will raise it, and the correct objective
+changes from trajectory prediction to **distributional** prediction. Distinguishing
+these two cases is cheaper than either, and must therefore come first.
+
+## 5. Schwerpunkt
+
+`Schwerpunkt` — the point of main effort, where force is concentrated at the expense
+of everywhere else. Concentration is only correct if the point is correctly chosen,
+and choosing it is the whole of strategy.
+
+This repository's reasoning about where to concentrate is in [README](README.md) §4
+and is derived rather than asserted: the optimal experimental width $w^*$ depends only
+on the ratio of cycle cost to assay cost $\alpha/\beta$, and that ratio differs across
+the layers of the terrain by roughly eleven orders of magnitude. The conclusion that
+follows — that the binding constraint is *width at the upper layers*, not intelligence
+and not hypothesis supply — is a consequence of the cost structure, and would be
+overturned by a change in the cost structure. It is stated with its falsifier.
+
+## 6. Economy of force and the culminating point
+
+Two further Clausewitzian ideas transfer exactly, and both are already proved in the
+Lean development of `wedge_never_optimal_any_concave_I`:
+
+- **Economy of force.** Budget spent raising certainty on an already well-measured
+  quantity is budget not spent on an unmeasured orthogonal one. Under any strictly
+  concave information gain, the second purchase dominates. Over-verification is not
+  rigour; it is a wedge.
+- **The culminating point.** An advance has a point past which it weakens itself.
+  Here it is the ratio of hypotheses generated to hypotheses decisively testable per
+  cycle. Past that point additional generation lowers the posterior value of the whole
+  campaign, because selection among untested candidates manufactures false positives
+  faster than the laboratory retires them. An executor able to generate $10^9$
+  candidates against a laboratory able to decide $10^3$ per cycle is past its
+  culminating point, and its scarce resource is the **ranking function**, not the
+  generator.
+
+## 7. What a directive must contain
+
+Every file in [DIRECTIVES/](DIRECTIVES/) states, in this order:
+
+1. **Why** — the inherited purpose, in one sentence, from which the executor may
+   re-derive a different task if this one proves impossible.
+2. **High what** — the objective as estimand, domain of validity and accuracy
+   threshold. No means named.
+3. **Low what** — the current best known instantiation, explicitly marked replaceable,
+   with the recognition conditions under which the executor should replace it.
+4. **Released** — the degrees of freedom delegated. Required; a directive that cannot
+   name these is over-specified.
+5. **Friction** — reproducibility ceiling, unit of independence, matched null.
+6. **Falsifier** — the observation that would retire the directive.
+7. **Negative result** — what is to be recorded and published if the objective is not
+   reached, since a directive whose failure produces nothing is a directive that
+   cannot inform the next cycle.
+
+A directive is a hypothesis about where effort should go. It is written to be
+retired.

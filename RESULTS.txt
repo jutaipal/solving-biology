@@ -1,0 +1,41 @@
+==============================================================================================
+Part 1/2: optimal width w* and cycles R* per layer
+(burn rate 1,000,000 per month; alpha = burn x cycle months)
+==============================================================================================
+layer                               alpha/beta            w*      R*        B* totalclosed=brute
+----------------------------------------------------------------------------------------------
+L1 structure determination               1e+03           225    1.70           382.3         yes
+L2 binding / DMS (pooled)              7.5e+08     4.511e+07    1.18       5.304e+07         yes
+L3 regulatory MPRA                       2e+08       1.3e+07    1.69       2.193e+07         yes
+L4 Perturb-seq cell phenotype            4e+06     3.407e+05    1.81       6.159e+05         yes
+L5 organoid / tissue screen           1.33e+05     1.542e+04    1.67       2.578e+04         yes
+L6 whole-animal in vivo                1.5e+04          2234    1.49            3335         yes
+L7 human randomised arm                    900         206.4    1.73           356.4         yes
+----------------------------------------------------------------------------------------------
+closed form agrees with brute-force minimisation on every layer: yes
+worst relative disagreement in R*: 2.81e-04
+
+Sensitivity: w* when beta is divided or multiplied by 10
+layer                                    beta/10            beta         beta*10
+----------------------------------------------------------------------------------------------
+L1 structure determination                  1571             225           36.66
+L2 binding / DMS (pooled)              3.988e+08       4.511e+07       5.186e+06
+L3 regulatory MPRA                      1.14e+08         1.3e+07       1.512e+06
+L4 Perturb-seq cell phenotype          2.883e+06       3.407e+05       4.152e+04
+L5 organoid / tissue screen            1.243e+05       1.542e+04            2016
+L6 whole-animal in vivo                1.714e+04            2234           314.3
+L7 human randomised arm                     1434           206.4           33.88
+
+==============================================================================================
+Part 2/2: balanced width versus random unequal schedules at matched (R, B)
+==============================================================================================
+   R         B     balanced capacity       best random   random wins
+----------------------------------------------------------------------------------------------
+   2        20                   121               121             0
+   4        20                  1296           1294.33             0
+   4       100                456976            456193             0
+  10       100           2.59374e+10        1.9666e+10             0
+  10      1000           1.10462e+20       7.89325e+19             0
+----------------------------------------------------------------------------------------------
+schedules beating balanced, out of 100,000 draws: 0
+same seed reproduces: True; different seed differs: True
