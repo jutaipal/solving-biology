@@ -32,6 +32,14 @@ it is true.
 7. **Negative results are deliverables.** A directive whose failure produces nothing
    cannot inform the next cycle, which is the only reason to run cycles.
 
+## Review
+
+Critique of work in this repository is written as a review file under
+[reviews/](reviews/), not as a chat message and not as a pull-request thread, because
+sessions cannot see each other and git is the only shared medium. The convention is in
+[reviews/README.md](reviews/README.md). A review carries no authority beyond its
+arguments and blocks nothing.
+
 ## Recording results
 
 Edit a directive **in place** to carry its result. Do not replace it. What was expected

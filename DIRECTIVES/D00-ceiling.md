@@ -13,6 +13,11 @@ For each assay class in the terrain, the variance of repeating the measurement u
 deliberately varied nuisance conditions, with its own uncertainty, expressed in the
 same units as model error so that the two are directly comparable.
 
+Paired with each ceiling, a **decision-utility floor**: the signal-to-noise the
+prediction must carry for the decision the assay informs. A ceiling without a floor is
+gameable, because a sufficiently noisy assay is easy to match and matching it decides
+nothing (F42). A directive reporting a ceiling and no floor is incomplete.
+
 The varied-nuisance requirement is the whole content of this directive. Technical
 replication within a run understates the ceiling, often by a large factor, and a model
 scored against the understated figure is required to beat a target that the assay itself

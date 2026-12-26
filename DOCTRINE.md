@@ -132,6 +132,11 @@ conditions hold:
 2. **Information locality.** The lower agent holds knowledge the upper agent does not
    and cannot cheaply receive. Without asymmetry there is nothing to delegate.
 
+Both criteria have a source, found after this section was written and cited here
+because it states them better: Simon's near-decomposability, in which a hierarchy is real
+where interaction *within* a level is fast and strong and interaction *between* levels is
+slow and weak, so that the levels separate by timescale (Simon, 1962).
+
 Two failure modes follow directly, and both are observable:
 
 - **A level that adds no bits** is a restatement. It contributes only latency and
@@ -280,3 +285,16 @@ Every file in [DIRECTIVES/](DIRECTIVES/) states, in this order:
 
 A directive is a hypothesis about where effort should go. It is written to be
 retired.
+
+---
+
+## References
+
+- Clausewitz, C. von (1832). *On War*. For friction, fog, the point of main effort,
+  economy of force and the culminating point.
+- Moltke, H. von (1871). *On Strategy*. For command by intent and the limit of a plan at
+  first contact.
+- Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American
+  Philosophical Society*, 106(6), 467–482. For near-decomposability and timescale
+  separation, which are the two criteria of §2.2.
+- Sutton, R. S. (2019). *The Bitter Lesson*. For the cost of rigidly injected priors.

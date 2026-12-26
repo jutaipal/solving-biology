@@ -44,6 +44,16 @@ rate; and the splits are separated by biological and experimental provenance rat
 than by random assignment of rows (F17). Error below assay reproducibility is not a
 better model, it is a leak.
 
+**A also requires a decision-utility floor, and criterion A as first written did not.**
+A reproducibility ceiling is a *low* bar on a noisy assay, so "within assay
+reproducibility" can be satisfied by matching a measurement that decides nothing, and
+releasing the choice of domain to the executor invites the same gaming by selection of
+easy contexts. Every accuracy threshold in this repository is therefore paired with a
+floor — the signal-to-noise or decision utility the prediction must carry to change an
+action — and coverage is reported against an externally specified reference distribution
+wherever domain selection is released. This correction is F42 of the method repository,
+raised against this criterion in peer review and adopted here.
+
 **B. Invertible.** Given a specified target state, the model yields a construction that
 achieves it, to the same standard. Prediction alone is science; inversion is what makes
 it engineering.
