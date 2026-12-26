@@ -16,3 +16,4 @@ was not reported is recorded as unknown rather than reconstructed.
 | Session | Repository | Model | Prompts |
 |---|---|---|---|
 | [2026-12-26-solving-biology](prompts/2026-12-26-solving-biology/prompts.json) | `solving-biology` | claude-opus-5 (first prompt: claude-opus-5.6) | 17 |
+| [2026-12-26-solving-biology-review](prompts/2026-12-26-solving-biology-review/prompts.json) | `solving-biology` | unknown (not reported) | 1 |
