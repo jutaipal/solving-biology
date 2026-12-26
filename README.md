@@ -24,7 +24,10 @@ first wide experiment it commissions.
 
 | Document | Level | Contents |
 |---|---|---|
-| [DOCTRINE.md](DOCTRINE.md) | 0–1 | command form, levels of abstraction, friction, fog, point of main effort |
+| [DOCTRINE.md](DOCTRINE.md) | 0–1 | delegation form, levels of abstraction, friction, fog, point of main effort |
+| [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) | 1–3 | Lean 4–verified theoretical invariants of *how* (H1–H9), released discretion, capability-shift triggers, and three regimes of the unknown |
+| [DIMENSIONALITY_ESTIMATES.md](DIMENSIONALITY_ESTIMATES.md) | 2–3 | empirical intrinsic dimensionality, epistasis bit-budgets ($I_\epsilon(X;Y)$ vs. $H(X)$), and biological scale |
+| [proofs/](proofs/) | 1–3 | machine-checked Lean 4.37.1 proofs (`OptimalActiveLearning.lean`, `PrinciplesOfHow.lean`, `mathlib_proofs/PrinciplesOfHowMathlib.lean`) |
 | [TERRAIN.md](TERRAIN.md) | 2 | the ladder of maps that must exist, layer by layer, with current status |
 | [PROBLEMS.md](PROBLEMS.md) | 1–2 | 23 open problems, stated so that a solution is recognisable |
 | [DIRECTIVES/](DIRECTIVES/) | 4–5 | mission orders: intent, objective, falsifier, released freedoms |
@@ -99,17 +102,32 @@ The method is **wide active learning over self-abstracting predictive models**, 
 ultra-high-throughput experiments. Perturb broadly across the full ambient dimension in
 parallel; fit a predictive model that discovers its own abstractions instead of being
 told human ones; spend the next wide cycle on the compressed subspace the model found.
-The theoretical case for this, against both exhaustive one-cycle testing and narrow
-one-factor-at-a-time or Popperian wedges, is developed and machine-verified in the
-subordinate repositories, not restated here.
+The theoretical invariants governing *how* — **H1–H9** (sufficiency and Data Processing
+Inequality, concave allocation and its Value-of-Information / RCT breaks, interaction
+identifiability, conditioning vs. misspecification, the cycle–budget law, blind-spot
+enrichment and scope depletion, answer–question imbalance and the $g = 1$ boundary,
+epistasis bit-budgets, and contrast cancellation / calibration–cycle coupling) — are
+stated with their exact domains of validity and capability-shift triggers in
+[PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md), with empirical dimensionality and
+epistasis bit-budget estimates in
+[DIMENSIONALITY_ESTIMATES.md](DIMENSIONALITY_ESTIMATES.md).
+
+**Verification standard:** No mathematical proof is accepted as established here
+without machine-checked **Lean 4** formalisation (zero `sorry`, standard axioms only),
+carried in [proofs/](proofs/) (`OptimalActiveLearning.lean`, `PrinciplesOfHow.lean`,
+and `mathlib_proofs/PrinciplesOfHowMathlib.lean`). Any mathematical claim relying only
+on textbook or informal argument is explicitly marked *not Lean 4–formalised (suspect
+until formalised)*.
 
 A note on consistency with the doctrine, which forbids specifying *how*: what is fixed
-at this level is the **form** of the approach — wide, active, self-abstracting — because
-that form follows from the cost structure in §6 and from the compressibility of the
-systems involved. What is released is every instantiation of it: design matrix, model
-class, abstraction mechanism, ranking function, analysis. Fixing the form costs a few
-bits; fixing the instantiation would substitute the author's weaker model for the
-executor's stronger one.
+at this level is only the **mathematical invariants** (H1–H9) and the conditionally
+derived **form** of the approach — wide, active, self-abstracting — while its
+assumptions hold (see the observable capability-shift triggers in
+[PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) Part 3). What is released is every
+instantiation of it: design matrix, model class, abstraction mechanism, ranking
+function, analysis. Fixing the invariants and form costs a few bits; fixing the
+instantiation would substitute the author's weaker model for the executor's stronger
+one.
 
 ## 4. The state: theory ahead, implementation behind
 

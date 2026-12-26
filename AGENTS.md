@@ -24,9 +24,14 @@ it is true.
    the one worth checking first.
 4. **No dates.** A date is low what asserted at a level that cannot support it. This
    includes phrases that imply one.
-5. **Label claim status.** *Proven*, *derived under stated assumptions*, *author
-   estimate*, *conjecture*, *open*. An unlabelled claim reads as established and the
-   repository contains few established things.
+5. **Label claim status (strict Lean 4 standard for proofs).** *Lean 4–proven* (no
+   mathematical proof is accepted as established here without machine-checked Lean 4
+   formalisation with zero `sorry` and standard axioms only; see [proofs/](proofs/) and
+   [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)), *not Lean 4–formalised (suspect until
+   formalised)* (any mathematical claim relying only on textbook or informal argument),
+   *derived under stated assumptions*, *author estimate*, *conjecture*, *open*. An
+   unlabelled claim reads as established and the repository contains few established
+   things.
 6. **Falsifiers are binding.** Every directive and every structural claim carries the
    observation that would retire it. A claim without one is removed rather than defended.
 7. **Negative results are deliverables.** A directive whose failure produces nothing

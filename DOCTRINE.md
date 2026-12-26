@@ -97,10 +97,19 @@ The familiar triple *why / what / how* appears to name three levels. It does not
 is a **width-3 window** over a single relation — *is a means to* — holding over a
 directed acyclic graph of arbitrary depth. Every node's *what* is its parent's *how*
 and its child's *why*. The triple is indexical, like *here* and *there*: it labels
-position relative to the speaker, not structure in the world. Three words suffice
-because no agent needs a wider window — one level up to re-derive its task if
-circumstances invalidate it, one level down to assign it. This is Moltke's rule that
-orders extend one level down only, and no further.
+position relative to the speaker, not structure in the world.
+
+Downward and upward horizons are asymmetric. **Downward**, specification still stops
+one level down (Moltke, 1871), because prescribing lower-level method discards local
+information the executor holds and the author does not. **Upward**, however, restricting
+a lower-level operator to "one level up only" is a bandwidth-limited heuristic, not a
+permanent discrete rule. How far upward an operator should hold context is governed by a
+**continuous cost-governed context horizon** trading marginal context and reasoning cost
+against intent decay across delegation hops ([PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)
+Part 3, trigger 5). As intelligence and context costs fall, practical operators can and
+should hold the broader frame directly — up to top-level purpose — with compact
+briefings serving to *lower* the cost of loading that frame rather than to restrict
+access to it.
 
 ### 2.1 The principled form
 
@@ -251,13 +260,30 @@ overturned by a change in the cost structure. It is stated with its falsifier.
 
 ## 6. Economy of force and the culminating point
 
-Two further Clausewitzian ideas transfer exactly, and both are already proved in the
-Lean development of `wedge_never_optimal_any_concave_I`:
+Two further Clausewitzian ideas transfer to experimental resource allocation:
 
-- **Economy of force.** Budget spent raising certainty on an already well-measured
-  quantity is budget not spent on an unmeasured orthogonal one. Under any strictly
-  concave information gain, the second purchase dominates. Over-verification is not
-  rigour; it is a wedge.
+- **Economy of force (H2 in [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)).** Budget
+  spent raising certainty on an already well-measured quantity is budget not spent on an
+  unmeasured orthogonal one. Under any strictly concave information gain, balanced
+  allocation strictly dominates unequal "wedges" (**Lean 4–proven:**
+  `wedge_never_optimal_any_concave_I` in
+  [`OptimalActiveLearning.lean`](proofs/OptimalActiveLearning.lean); Jensen, 1906).
+  Over-verification is not rigour; it is a wedge.
+
+  Three exact boundary conditions break equal allocation — two of which are likewise
+  **Lean 4–proven** in [`PrinciplesOfHow.lean`](proofs/PrinciplesOfHow.lean):
+  1. **Non-uniform decision utility (Value of Information; Howard, 1966):** when stakes
+     differ sharply across questions ($U_i \gg U_j$), the weighted objective
+     $\sum_i U_i I_i(w_i)$ rationally concentrates effort on the high-stakes question
+     (`value_of_information_breaks_equal_allocation`).
+  2. **Systematic model bias and targeted randomisation (Fisher, 1935; Rubin, 1974):**
+     when current models carry unquantified systematic bias on a high-stakes contrast, a
+     targeted, model-free randomised intervention (such as an RCT) strictly reduces
+     weighted decision loss even when globally less efficient in bits per unit
+     (`rct_reduces_weighted_decision_loss`).
+  3. **Sharp convex / phase-transition thresholds:** regimes where small $w$ yields zero
+     information gain until a detection threshold is crossed.
+
 - **The culminating point.** An advance has a point past which it weakens itself.
   Here it is the ratio of hypotheses generated to hypotheses decisively testable per
   cycle. Past that point additional generation lowers the posterior value of the whole
@@ -265,7 +291,8 @@ Lean development of `wedge_never_optimal_any_concave_I`:
   faster than the laboratory retires them. An executor able to generate $10^9$
   candidates against a laboratory able to decide $10^3$ per cycle is past its
   culminating point, and its scarce resource is the **ranking function**, not the
-  generator.
+  generator. (*Status: derived under stated assumptions; not Lean 4–formalised (suspect
+  until formalised).*)
 
 ## 7. What a directive must contain
 
@@ -290,83 +317,115 @@ retired.
 
 ---
 
-## 8. Borrowed analogies, and where they break
+## 8. Borrowed analogies, three regimes of the unknown, and where analogies break
 
-This document runs on military analogy throughout, which is worth stating plainly
-rather than leaving as an unexamined style. The analogies were chosen because the
-structural problem is the same — acting on incomplete information, with a subordinate
+This document borrows several concepts from operational strategy, which is worth stating
+plainly rather than leaving as an unexamined style. The analogies were chosen because
+the structural problem is the same — acting on incomplete information, with an executor
 who knows more than you, under a budget and a clock — but a structural resemblance is
 not an entailment, and transferring a rule past the conditions that make it valid is
 F10 in the method repository. Each row therefore carries the point at which it stops.
 
 | Borrowed | Original sense | Transposed to | Where the analogy breaks |
 |---|---|---|---|
-| Command by intent (Moltke, 1871) | Order the objective, leave the method to the officer on the spot | Directives that fix the estimand and release the design | A corps commander shares your goals. An executor's objective is whatever the directive says, so the purpose line is doing work no order ever had to do |
-| "No plan reaches beyond first contact" (Moltke, 1871) | The enemy's main force invalidates the plan | The first wide experiment invalidates the plan | Nature is indifferent, not adversarial. A wide experiment does not adapt to your design, so stale plans here are merely wrong, not exploited |
-| Friction (Clausewitz, 1832) | Accumulated small impediments make the simple difficult | Batch structure, lot drift, selection, leakage | Military friction is irreducible. Most experimental friction is *measurable* and partly removable, so budgeting for it is the start of the work rather than the end |
-| Fog (Clausewitz, 1832) | What you cannot see of the present situation | Latent biological state, unmeasurable without destroying the system | Fog lifts when the armies close. Latent state may be permanently unobservable, which is why §4 treats it as a cap rather than a delay |
-| Point of main effort (Clausewitz) | Concentrate force at the decisive point | Concentrate width where $\alpha/\beta$ makes it pay | A battle has one decisive point at a time. Seven layers can be worked in parallel, so concentration here is about marginal return, not about a single decision |
-| Economy of force | Do not leave strength idle | Do not re-verify an already-measured quantity | Proved rather than borrowed: `wedge_never_optimal_any_concave_I` |
-| Culminating point | An advance past which it weakens itself | Generating more candidates than can be tested | Also close to literal: selection among untested candidates manufactures false positives, so the weakening is mechanical, not a matter of morale |
+| Delegation / command by intent (Moltke, 1871) | Order the objective, leave the method to the officer on the spot | Directives that fix the estimand and release the design | A human subordinate shares organisational goals. An automated executor's objective is whatever the directive specifies, so the purpose line carries work no conventional order ever had to do |
+| "No plan reaches beyond first contact" (Moltke, 1871) | The opposing force invalidates the plan | The first wide experiment invalidates the plan | Nature is indifferent, not adversarial. A wide experiment does not adapt to your design, so stale plans here are merely wrong, not exploited |
+| Friction (Clausewitz, 1832) | Accumulated small impediments make the simple difficult | Batch structure, lot drift, selection, leakage | Strategic friction is irreducible. Most experimental friction is *measurable* and partly removable, so budgeting for it is the start of the work rather than the end |
+| Fog (Clausewitz, 1832) | What you cannot see of the present situation | Latent biological state, unmeasurable without destroying the system | Fog clears when information arrives. Latent state may be permanently unobservable, which is why §4 treats it as a cap rather than a delay |
+| Point of main effort (Clausewitz, 1832) | Concentrate effort at the decisive point | Concentrate width where $\alpha/\beta$ makes it pay | Classic strategy assumes one decisive point at a time. Seven biological layers can be worked in parallel, so concentration here is about marginal return, not a single decision |
+| Economy of force (Clausewitz, 1832) | Do not leave strength idle | Do not over-verify an already-measured quantity | **Lean 4–proven** rather than borrowed (`wedge_never_optimal_any_concave_I`), and bounded by Lean 4–proven VoI (`value_of_information_breaks_equal_allocation`) and model-bias RCT (`rct_reduces_weighted_decision_loss`) breaks (§6) |
+| Culminating point (Clausewitz, 1832) | An advance past which it weakens itself | Generating more candidates than can be tested | Selection among untested candidates manufactures false positives faster than verification retires them, so the weakening is statistical |
 
-The one that does not survive is the enemy. There is no opponent here, and the analogy
-would mislead if it encouraged treating the terrain as something that responds. What is
-being fought is the cost of measurement and the limits of what can be observed, neither
-of which has intentions.
+The element that does not survive generally is the adversary. Across scientific inquiry,
+resistance to discovery arises from **three distinct regimes** (developed formally in
+[PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) Part 4):
+
+| Regime | Formal model | Mechanism of resistance | Required response |
+|---|---|---|---|
+| **Non-adaptive unknown** (§8.1–§8.2) | Statistical decision problem / "game against Nature" (Wald, 1950) | Nature does not respond strategically; measurements accumulate monotonically while our own search depletes high-scope truths first (**H6**). | Bayesian / expected information gain, randomisation against confounding (Fisher, 1935), and adaptive re-targeting as the undiscovered residual shifts. |
+| **False-knowledge closure** (§8.5) | Self-imposed blind spot ($d_t(x) \to 0$ inside domains treated as settled; **H6**, F30) | No malignant opponent: treating an abstraction or verbal account as settled halts inquiry there, shielding remaining truth inside accepted concepts. | **Socratic audit** — testing settled premises and verbal accounts against predictive criteria (criterion A) to restore $d_t(x) > 0$. |
+| **Adaptive responder** (§8.4) | Strategic game (von Neumann & Morgenstern, 1944; Lucas, 1976) | Deployment itself alters the target distribution: validated predictors or interventions lose validity *because* they were applied. | Minimax / worst-case robustness, multi-axis interventions, and ongoing re-estimation on the responder's adaptation timescale. |
+
+In the non-adaptive regime, the binding constraints are the cost of measurement and the
+limits of what can be observed, neither of which has intentions.
 
 ### 8.1 No adversary, and therefore no warning
 
-An indifferent terrain cannot be defeated. Nothing concedes, nothing retreats, and there
-is no point at which the unknown decides the cost is too high. But the same indifference
-is the largest advantage available: the terrain does not adapt to the method, does not
-conceal, does not counter a design or learn from the last cycle. Clausewitz's apparatus
-exists because an enemy gets a vote; remove the vote and most of it falls away, which is
-why the cycle–budget law carries more of this plan than any borrowed idea does.
+An indifferent domain does not concede, retreat, or decide the cost is too high. Yet
+that same indifference is the largest advantage available in a game against Nature
+(Wald, 1950): the system does not adapt to the experimental method, does not conceal,
+and does not counter a design or learn from the previous cycle. Clausewitz's (1832)
+adversarial apparatus exists because an opponent responds; remove the response and most
+of it falls away, which is why the cycle–budget law carries more of this plan than any
+borrowed analogy does.
 
 The symmetry is the half that is easy to miss. **No adversary also means no warning.**
-Science is not permitted an oracle — no sign appears to say that the next five years will
-be spent on nothing. The substitute is built rather than given: a falsifier, written in
-advance, is the only caution a campaign ever receives, and that is why every directive
-carries one as a required field rather than as good practice.
+Science is not permitted an oracle — no signal appears to warn that years of effort are
+being spent on a dead end. The substitute is built rather than given: a falsifier,
+written in advance, is the only caution a research programme receives, and that is why
+every directive carries one as a required field rather than as good practice.
 
-### 8.2 Conquest is monotone, and four things trigger re-planning
+### 8.2 Discovery is monotone, non-stationary depletion, and what triggers re-planning
 
-Unknown converts to known, and unlike ground in a war it stays converted. A question
-resolved is permanently off the board, which makes the terrain status table a record of
-the current front line rather than a snapshot.
+In non-adaptive domains (contrast §8.4 below), validated **measurements** accumulate
+monotonically: once a quantity is measured to known precision, it stays measured even
+if a later re-factoring supersedes the problem decomposition or vocabulary in which the
+question was originally posed (F43; [P23](PROBLEMS.md#p23-decomposition-error)). That
+makes the terrain status table a record of accumulated measurements and established
+bounds rather than a transient snapshot.
 
-Because of that, a plan here goes stale for reasons Moltke's did not. His died on contact
-with resistance. This one dies on contact with *outcomes of every kind*, and three of the
-four triggers below are not setbacks at all. A campaign that re-plans only when something
-goes wrong will miss most of them.
+Because of that, a research plan goes stale for reasons Moltke's (1871) operational
+plans did not. His failed on contact with resistance. This one updates on contact with
+*outcomes of every kind*, and three of the four triggers below are not setbacks at all.
+A programme that re-plans only when something fails will miss most of them.
 
 | Trigger | What changed | What it changes in the plan |
 |---|---|---|
-| **Resolution** | A question is answered | The objective moves, because this ground is now taken; $N$ shrinks permanently |
-| **Powered null** | A question is answered negatively, with adequate detection probability | A bound is established — still ground taken, just negative. The layer's objective may become distributional |
-| **Failure** | The assay returned nothing interpretable | Nothing was learned about the terrain, only about the apparatus. This is friction, not fog: capability is lower than assumed |
-| **New method** | The cost of learning something *somewhere* collapsed | Not a result at all. $\alpha/\beta$ changes locally, re-ordering which ground to take next, not only how wide to go |
+| **Resolution** | A question is answered within its accuracy threshold and utility floor | The objective moves on, because this hypothesis space is resolved; $N$ shrinks permanently |
+| **Powered null** | A question is answered negatively, with adequate detection probability | A bound is established — still permanent information, just negative. The layer's objective may become distributional |
+| **Failure** | The assay returned nothing interpretable | Nothing was learned about the biology, only about the apparatus. This is friction, not fog: capability is lower than assumed |
+| **New method** | The cost of learning something *somewhere* collapsed | Not a biological result at all. $\alpha/\beta$ changes locally, re-ordering which layers to prioritise next, not only how wide to go |
 
-Two of these need care.
+Three points require care.
 
 **Failure and powered null are routinely conflated, and the conflation corrupts the
 record.** The discriminator is detection probability under the alternative (F23). A null
 with power is information; a null without it is an apparatus report. Writing the second up
-as the first produces a bound that is simply wrong, and the next campaign inherits it.
+as the first produces a bound that is simply wrong, and the next cycle inherits it.
 
-**The new-method trigger has an uncomfortable implication.** If ground taken is permanent
-and a method has just made some region cheap, the rational move is often to work on what
-became cheap rather than on what matters most. Taken alone that decays into a field full of
-cheap irrelevant answers. The guard is already the level structure of §2.3: a capability
-change rewrites level 5 and never levels 1 or 2. The objective is fixed; the path is free.
+**The new-method trigger has an uncomfortable implication.** If validated measurements
+are permanent and a new method has just made some region cheap, the rational move is
+often to work on what became cheap rather than on what matters most. Taken alone that
+decays into a field full of cheap irrelevant answers. The guard is already the level
+structure of §2.3: a capability change rewrites level 5 and never levels 1 or 2. The
+objective is fixed; the path is free.
 
-### 8.3 What failure costs, and what it does not change
+**Non-stationary depletion shifts the frontier even when Nature is static (H6 / F44).**
+Even though Nature does not adapt, our own cumulative discovery makes the undiscovered
+residual $U_t = \mathcal{T} \setminus \text{Discovered}_t(M)$ **non-stationary**. Under
+historical methods $M$, conditioning on $U_t$ shifts posterior odds by the survival
+ratio $(1 - d_t(S))/(1 - d_t(V))$ (Bayes, 1763; Wald, 1943 / Mangel & Samaniego, 1984;
+Kaplan, 1964). Mechanisms with broad scope $g(x)$ (shared across many questions —
+high-level concepts) have cumulative detection probability
+$d_t(x) = 1 - (1 - p(x))^{t \cdot g(x)}$ approaching $1$ fastest, while classes shielded
+by incomplete or defective methods ($d_t(S) < d_t(V)$) become strictly enriched in $U_t$
+(**Lean 4–proven:** `blind_spot_enrichment`, `empty_blind_spot_stays_empty`,
+`scope_depletion_monotone` in [`PrinciplesOfHow.lean`](proofs/PrinciplesOfHow.lean)).
+Consequently, a static method that succeeded on early high-scope discovery becomes
+strictly suboptimal on what remains (F44 in
+[FAILURE_MODES.md](https://github.com/jutaipal/reasoning_helper/blob/review/FAILURE_MODES.md)):
+search must shift over time toward lower-level particulars, context-specific mechanisms,
+pure quantitative parameters, and previously shielded regimes — without lowering
+verification standards, because unsearched regions also accumulate untested nulls.
 
-The natural assumption — that a low cycle yield behaves like a higher cycle cost and so
-argues for wider batches — is wrong, and [cycle_budget.py](cycle_budget.py) Part 3 shows
-why. If a cycle yields information with probability $y$, and a failed cycle wastes a
-fraction $f_\alpha$ of the cycle cost and $f_\beta$ of the per-unit cost, then reaching $R$
-informative cycles takes $R/y$ attempts and
+### 8.3 What failure and inter-cycle calibration cost
+
+**Cycle yield and failure symmetry.** The natural assumption — that a low cycle yield
+behaves like a higher cycle cost and so argues for wider batches — is wrong, and
+[cycle_budget.py](cycle_budget.py) Part 3 shows why. If a cycle yields information with
+probability $y$, and a failed cycle wastes a fraction $f_\alpha$ of the cycle cost and
+$f_\beta$ of the per-unit cost, then reaching $R$ informative cycles takes $R/y$
+attempts and
 
 ```math
 \left(\frac{\alpha}{\beta}\right)_{\text{eff}} = \frac{\alpha}{\beta}\cdot\frac{y + (1-y)f_\alpha}{y + (1-y)f_\beta}
@@ -377,31 +436,107 @@ reagents alike, yield changes the bill and leaves the optimal width and cycle co
 exactly where they were** — at half yield, twice the cost and the same $w^\star$. The
 optimum moves only when failure is *asymmetric*: failures caught early enough to save
 reagents argue for wider batches, failures that burn reagents but little time argue for
-narrower ones.
+narrower ones. (*Status: derived under stated assumptions and checked numerically in
+[cycle_budget.py](cycle_budget.py); not Lean 4–formalised (suspect until formalised).*)
 
 The operational consequence is that "improve our success rate" and "change our batch size"
-are answers to different questions, and a campaign that responds to a poor yield by
+are answers to different questions, and a programme that responds to a poor yield by
 resizing its batches has misdiagnosed it.
 
-### 8.4 The exception that fights back
+**Inter-cycle calibration–cycle coupling (H9 in [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)).**
+Unlike symmetric yield loss, inter-cycle calibration *does* shift optimal width. Within
+a single unified assay, a shared constant offset $b_0$ cancels identically in contrasts,
+whereas combining uncalibrated batches adds $2\tau^2$ offset variance (**Lean 4–proven:**
+`contrast_cancels_shared_offset`, `unified_assay_beats_uncalibrated_labs` in
+[`PrinciplesOfHow.lean`](proofs/PrinciplesOfHow.lean), bounded by fixed external
+thresholds and object-dependent bias `object_dependent_bias_does_not_cancel`). Bridging
+batches with $a$ shared calibration anchors out of total batch budget $W = wr + a$ obeys
+the Cauchy–Schwarz optimal allocation $a^\star/r^\star = \sqrt{w}$, wasting 50% of
+budget on anchors at $w = 1$ and shrinking as $1/(\sqrt{w}+1)$ at width (**Lean 4–proven:**
+`cauchy_schwarz_anchor_identity`, `cauchy_schwarz_anchor_bound`,
+`one_at_a_time_anchor_penalty`).
 
-Evolution is the one terrain in this plan that is genuinely adversarial. Pathogens and
-tumours adapt to the intervention, respond to the strategy used against them, and recover
-ground that was taken. Resistance is conquest reversed, which nothing else here can do.
+Across $R$ consecutive adaptive cycles, dedicating $a > 0$ bridging anchors per cycle
+adds $\beta a$ directly to fixed cycle cost:
 
-At exactly the point where medicine matters most, the opponent becomes real, and the
-borrowed apparatus — reserves, sequencing of effort, denying the adversary time to adapt —
-stops being analogy and starts being the correct model.
+```math
+\alpha_{\text{eff}} = \alpha + \beta a, \qquad g(w^\star) = (w^\star + 1)\ln(w^\star + 1) - w^\star = \frac{\alpha}{\beta} + a
+```
+
+Because $g(w)$ is strictly increasing on $(0, \infty)$, inter-cycle calibration strictly
+**increases optimal width $w^\star$**, decreases optimal cycle count $R^\star$, and
+keeps one-at-a-time experimentation ($w = 1$) strictly suboptimal even when fixed
+turnaround cost $\alpha = 0$ (**Lean 4–proven:** `calibration_raises_effective_cycle_cost`
+in [`PrinciplesOfHow.lean`](proofs/PrinciplesOfHow.lean); `hasDerivAt_g`,
+`g_strictMonoOn`, `calibration_increases_optimal_width`, `calibration_forces_pos_width`
+in [`PrinciplesOfHowMathlib.lean`](proofs/mathlib_proofs/PrinciplesOfHowMathlib.lean)).
+
+### 8.4 Adaptive responders: where deployment changes the target
+
+Evolution is the biological regime that is genuinely adaptive (von Neumann & Morgenstern,
+1944; Lucas, 1976). Pathogens and tumours adapt to an intervention, respond to the
+selection pressure imposed by the treatment, and reverse prior therapeutic gains —
+resistance undoes what static discovery does not. The same structural regime appears
+whenever strong optimisers exploit loopholes in an evaluation proxy or released domain
+(F20, F42).
+
+At the point where medicine faces evolving systems, deployment changes the distribution
+being predicted, and the strategic apparatus — reserves, multi-axis interventions,
+sequencing of effort, and re-estimation on the responder's adaptation timescale — stops
+being analogy and becomes the operative model.
+
+### 8.5 False-knowledge closure: the self-imposed blind spot
+
+A third regime sits between indifferent Nature (§8.1–§8.2) and an active adaptive
+responder (§8.4): **false-knowledge closure** (H6 in
+[PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md); F30 in
+[FAILURE_MODES.md](https://github.com/jutaipal/reasoning_helper/blob/review/FAILURE_MODES.md)).
+Here no external agent adapts to the design. Instead, treating a pathway, model, or
+verbal abstraction as already settled drives detection probability $d_t(x) \to 0$ inside
+that region, shielding remaining truth inside accepted concepts (**Lean 4–proven:**
+`blind_spot_enrichment` in [`PrinciplesOfHow.lean`](proofs/PrinciplesOfHow.lean)).
+
+Separating false-knowledge closure from adaptive responders prevents misdiagnosing
+unexamined assumptions as adversarial resistance while showing why neither routine
+exploration over unvisited variables nor minimax defence resolves it. Opening a
+self-imposed blind spot requires a **Socratic audit**: explicitly testing settled
+premises and verbal accounts against predictive criteria (criterion A) to restore
+$d_t(x) > 0$.
 
 ---
 
 ## References
 
+- Bayes, T. (1763). An essay towards solving a problem in the doctrine of chances.
+  *Philosophical Transactions of the Royal Society of London*, 53, 370–418. For survival
+  conditioning in H6 (§8.2).
 - Clausewitz, C. von (1832). *On War*. For friction, fog, the point of main effort,
   economy of force and the culminating point.
-- Moltke, H. von (1871). *On Strategy*. For command by intent and the limit of a plan at
-  first contact.
+- Fisher, R. A. (1935). *The Design of Experiments*. Oliver and Boyd. For randomisation
+  against confounding (§6, §8).
+- Howard, R. A. (1966). Information value theory. *IEEE Transactions on Systems Science
+  and Cybernetics*, 2(1), 22–26. For Value of Information breaking equal allocation (§6).
+- Jensen, J. L. W. V. (1906). Sur les fonctions convexes et les inégalités entre les
+  valeurs moyennes. *Acta Mathematica*, 30(1), 175–193. For strict concavity (§6).
+- Kaplan, A. (1964). *The Conduct of Inquiry: Methodology for Behavioral Science*.
+  Chandler Publishing. For method-induced blind spots (§8.2).
+- Lucas, R. E. (1976). Econometric policy evaluation: A critique. *Carnegie-Rochester
+  Conference Series on Public Policy*, 1, 19–46. For adaptive distribution shift under
+  deployment (§8.4).
+- Mangel, M., & Samaniego, F. J. (1984). Abraham Wald's work on aircraft survivability.
+  *Journal of the American Statistical Association*, 79(386), 259–263. (Reviewing
+  Wald, A., 1943, Statistical Research Group, Columbia University.) For survivorship /
+  blind-spot enrichment (§8.2).
+- Moltke, H. von (1871). *On Strategy*. For delegation by intent and the limit of a plan
+  at first contact.
+- Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and
+  nonrandomized studies. *Journal of Educational Psychology*, 66(5), 688–701. For
+  model-free randomised contrasts (§6).
 - Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American
   Philosophical Society*, 106(6), 467–482. For near-decomposability and timescale
   separation, which are the two criteria of §2.2.
 - Sutton, R. S. (2019). *The Bitter Lesson*. For the cost of rigidly injected priors.
+- von Neumann, J., & Morgenstern, O. (1944). *Theory of Games and Economic Behavior*.
+  Princeton University Press. For strategic / adaptive responders (§8.4).
+- Wald, A. (1950). *Statistical Decision Functions*. Wiley. For statistical decision
+  against indifferent Nature (§8.1).
