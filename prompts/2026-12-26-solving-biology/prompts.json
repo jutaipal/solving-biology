@@ -1,0 +1,114 @@
+{
+  "session": "2026-12-26-solving-biology",
+  "date": "2026-12-26",
+  "timezone": "Europe/London",
+  "repository": "jutaipal/solving-biology",
+  "model": "claude-opus-5",
+  "model_note": "The session opened on claude-opus-5.6 and was switched to claude-opus-5 before the second prompt. Prompt 1 was answered by claude-opus-5.6.",
+  "reasoning_level": "unknown; not reported to the model and not reconstructed",
+  "harness": "Claude Code agent harness with GitHub, PubMed and compute tools",
+  "human_contribution": "The prompts below, verbatim and in order. No other text or code in this repository was written by a human.",
+  "produced": [
+    {
+      "branch": "main",
+      "commit": "7602d89",
+      "description": "initial campaign plan: DOCTRINE, TERRAIN, 23 problems, 13 directives, cycle_budget.py"
+    },
+    {
+      "branch": "main",
+      "commit": "3abd85a",
+      "description": "work-in-progress banner; command by intent restated without German terms"
+    },
+    {
+      "branch": "main",
+      "commit": "e085452",
+      "description": "decision-utility floor adopted from peer review; reviews convention; Simon 1962 cited"
+    },
+    {
+      "branch": "main",
+      "commit": "035c772",
+      "description": "maths rendering fix; AI-authorship statement; borrowed-analogies table"
+    },
+    {
+      "repository": "jutaipal/reasoning_helper",
+      "branch": "peer-review-principles-of-how",
+      "commit": "053cdc1",
+      "description": "peer review of PRINCIPLES_OF_HOW"
+    },
+    {
+      "repository": "jutaipal/reasoning_helper",
+      "branch": "peer-review-dimensionality",
+      "description": "peer review of DIMENSIONALITY_ESTIMATES, citations checked against PubMed"
+    }
+  ],
+  "prompts": [
+    {
+      "index": 1,
+      "text": "OK. should we set up new repo or branch in reasoning helper to plan for the future? I want a plan to solve biology and medicine, based on what we understand now. Prompts for future superintelligence and automated labs"
+    },
+    {
+      "index": 2,
+      "text": "OK, can we do this?"
+    },
+    {
+      "index": 3,
+      "text": "no I want the whole thing, we are practically working on the subset anyway. the repo is https://github.com/jutaipal/solving-biology\nI want clausewitz, moltke style instructions, prompts, and open questions like Hilbert"
+    },
+    {
+      "index": 4,
+      "text": "the purpose will remain. so the why is the same, the high what is the same, the low what and how are different. what is high what and low what, explain"
+    },
+    {
+      "index": 5,
+      "text": "but why are there only 3 words, why, what and how, when the abstraction layers are many. is there more principled form?"
+    },
+    {
+      "index": 6,
+      "text": "but write that we want to convert biology and medicine to predictable, engineerable science. so solve them with models that are as good as experiments. that is the what. why is obvious. how is the hard part, which future computational models and ultra-HT experiments will solve, using wide active learning and self-abstracting approaches delineated in the subordinate repos"
+    },
+    {
+      "index": 7,
+      "text": "so we have some theoretical foundations, but practial implementation is lagging"
+    },
+    {
+      "index": 8,
+      "text": "please ask for permission, I can add"
+    },
+    {
+      "index": 9,
+      "text": "but you can ask for github integration, there will be button, I then add the repo"
+    },
+    {
+      "index": 10,
+      "text": "OK, push now, mark as work in progress. explain the auftraugstaktik idea, not using german words"
+    },
+    {
+      "index": 11,
+      "text": "OK, I asked another agent to help also, can you review the changes?"
+    },
+    {
+      "index": 12,
+      "text": "OK, how to do comms, should we have todo, or some other form to fix?"
+    },
+    {
+      "index": 13,
+      "text": "OK, solve the comms issue, do not use overly complicated forms. can you just load your critique like a scientific review instead of git coding thing?"
+    },
+    {
+      "index": 14,
+      "text": "OK, but no hierarchy, just peer review"
+    },
+    {
+      "index": 15,
+      "text": "OK, thanks, I asked the other agent to review your comments. I also asked it to estimate the scale of the problem and its dimensionality. Here is the prompt \"OK,  check the review by the original agent who set up the repo. the idea is to have light peer review, is that consistent with the principles here, or should we have another plan??\nalso, can we add estimate of the dimensionality of different aspects? so the scale of the problem. most biological systems are not very high dimensional, but they will still be more complex than fundamental physics. review the literature and estimate please, new branch maybe?\"\n\ncan you also add epistasis, we have some estimates from gene expression e.g Carl de boer & me, and 3 spatial dimensions limit highly complex forms, so it is rare but can have a lot of impact. what is the expected extra bits needed. Should we frame complexity in bits or states also?\n\nwait for a while when it completes, then check. My feeling is that it is working, everyone in good faith trying to do very difficult future proof stuff??"
+    },
+    {
+      "index": 16,
+      "text": "OK, now it finished"
+    },
+    {
+      "index": 17,
+      "text": "OK, can you add this review. To me, we also need to reference obvious (and kind of funny) analogies like this\n [DOCTRINE.md](https://github.com/jutaipal/solving-biology/blob/main/DOCTRINE.md): no research plan reaches with any certainty beyond the first wide experiment it commissions.\n\nand fix this\ncould we also write similar text as in self-abstracting networks to clarify that the work is done by AI based on high level prompts loaded on prompts branch? people care about such things (even if I do not)"
+    }
+  ]
+}
