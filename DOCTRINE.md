@@ -106,7 +106,9 @@ orders extend one level down only, and no further.
 
 A level is a **constraint set**. The hierarchy is a nested sequence
 
-$$C_0 \subset C_1 \subset C_2 \subset \cdots \subset C_n$$
+```math
+C_0 \subset C_1 \subset C_2 \subset \cdots \subset C_n
+```
 
 where each level inherits its predecessor's constraints, **adds** some, and
 **releases** the remainder as degrees of freedom. Then:
@@ -240,7 +242,7 @@ else. Concentration is only correct if the point is correctly chosen, and choosi
 the whole of strategy.
 
 This repository's reasoning about where to concentrate is in [README](README.md) §4
-and is derived rather than asserted: the optimal experimental width $w^*$ depends only
+and is derived rather than asserted: the optimal experimental width $w^\star$ depends only
 on the ratio of cycle cost to assay cost $\alpha/\beta$, and that ratio differs across
 the layers of the terrain by roughly eleven orders of magnitude. The conclusion that
 follows — that the binding constraint is *width at the upper layers*, not intelligence
@@ -285,6 +287,32 @@ Every file in [DIRECTIVES/](DIRECTIVES/) states, in this order:
 
 A directive is a hypothesis about where effort should go. It is written to be
 retired.
+
+---
+
+## 8. Borrowed analogies, and where they break
+
+This document runs on military analogy throughout, which is worth stating plainly
+rather than leaving as an unexamined style. The analogies were chosen because the
+structural problem is the same — acting on incomplete information, with a subordinate
+who knows more than you, under a budget and a clock — but a structural resemblance is
+not an entailment, and transferring a rule past the conditions that make it valid is
+F10 in the method repository. Each row therefore carries the point at which it stops.
+
+| Borrowed | Original sense | Transposed to | Where the analogy breaks |
+|---|---|---|---|
+| Command by intent (Moltke, 1871) | Order the objective, leave the method to the officer on the spot | Directives that fix the estimand and release the design | A corps commander shares your goals. An executor's objective is whatever the directive says, so the purpose line is doing work no order ever had to do |
+| "No plan reaches beyond first contact" (Moltke, 1871) | The enemy's main force invalidates the plan | The first wide experiment invalidates the plan | Nature is indifferent, not adversarial. A wide experiment does not adapt to your design, so stale plans here are merely wrong, not exploited |
+| Friction (Clausewitz, 1832) | Accumulated small impediments make the simple difficult | Batch structure, lot drift, selection, leakage | Military friction is irreducible. Most experimental friction is *measurable* and partly removable, so budgeting for it is the start of the work rather than the end |
+| Fog (Clausewitz, 1832) | What you cannot see of the present situation | Latent biological state, unmeasurable without destroying the system | Fog lifts when the armies close. Latent state may be permanently unobservable, which is why §4 treats it as a cap rather than a delay |
+| Point of main effort (Clausewitz) | Concentrate force at the decisive point | Concentrate width where $\alpha/\beta$ makes it pay | A battle has one decisive point at a time. Seven layers can be worked in parallel, so concentration here is about marginal return, not about a single decision |
+| Economy of force | Do not leave strength idle | Do not re-verify an already-measured quantity | Proved rather than borrowed: `wedge_never_optimal_any_concave_I` |
+| Culminating point | An advance past which it weakens itself | Generating more candidates than can be tested | Also close to literal: selection among untested candidates manufactures false positives, so the weakening is mechanical, not a matter of morale |
+
+The one that does not survive is the enemy. There is no opponent here, and the analogy
+would mislead if it encouraged treating the terrain as something that responds. What is
+being fought is the cost of measurement and the limits of what can be observed, neither
+of which has intentions.
 
 ---
 

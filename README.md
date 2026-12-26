@@ -1,5 +1,11 @@
 # Solving biology
 
+Under construction. AI-generated repository with concept-level guidance from J. Taipale.
+The prompts that produced it are recorded verbatim on the [`prompts`](../../tree/prompts)
+branch; apart from those prompts, no text or code here was written by a human. See
+[AGENTS.md](AGENTS.md) §Research provenance for what that means for how it should be
+read and checked.
+
 > ## ⚠ Work in progress
 > A first draft of a campaign plan, not an executed programme. No directive has been
 > run. The cost inputs in §6 are order-of-magnitude estimates rather than quotes, the
@@ -142,7 +148,9 @@ layers fail all of them, and not mainly for want of reasoning.
 For a campaign paying $\alpha$ per cycle of wall-clock time and $\beta$ per parallel
 experimental unit, optimal width satisfies
 
-$$(w^*+1)\ln(w^*+1) - w^* = \frac{\alpha}{\beta}, \qquad R^* = \frac{\ln N}{\ln(w^*+1)}$$
+```math
+(w^\star+1)\ln(w^\star+1) - w^\star = \frac{\alpha}{\beta}, \qquad R^\star = \frac{\ln N}{\ln(w^\star+1)}
+```
 
 so **optimal width depends only on the cost ratio, not on the size of the hypothesis
 space.** [cycle_budget.py](cycle_budget.py) solves this for seven real assay classes and
@@ -150,7 +158,7 @@ independently checks the closed form against brute-force minimisation of total c
 (agreement to 3 × 10⁻⁴ on every layer) and the balanced-width claim against 100,000
 random unequal schedules (none beat balanced).
 
-| Layer | $\alpha/\beta$ | optimal width $w^*$ | $R^*$ |
+| Layer | $\alpha/\beta$ | optimal width $w^\star$ | $R^\star$ |
 |---|---|---|---|
 | L1 structure determination | 1.0 × 10³ | 225 | 1.70 |
 | L2 binding / deep mutational scanning | 7.5 × 10⁸ | 4.5 × 10⁷ | 1.18 |
@@ -173,8 +181,8 @@ investment is recruitment infrastructure rather than any particular trial.
 See [D10](DIRECTIVES/D10-trial-width.md).
 
 **6.2 The optimal cycle count is near-invariant across eleven orders of magnitude of
-cost.** $R^*$ lies between 1.2 and 1.8 at every layer. Read it as *two wide cycles,
-everywhere*; $R^*<2$ is an artifact of assuming the compressed subspace is identified
+cost.** $R^\star$ lies between 1.2 and 1.8 at every layer. Read it as *two wide cycles,
+everywhere*; $R^\star<2$ is an artifact of assuming the compressed subspace is identified
 perfectly in the first cycle, and real campaigns need additional cycles in proportion to
 how badly that assumption fails.
 

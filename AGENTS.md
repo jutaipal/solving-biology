@@ -32,6 +32,29 @@ it is true.
 7. **Negative results are deliverables.** A directive whose failure produces nothing
    cannot inform the next cycle, which is the only reason to run cycles.
 
+## Research provenance and reproducibility
+
+The purpose of this section is to preserve reproducibility and to distinguish human
+conceptual contributions from AI-generated research. The repository is written by AI
+from concept-level human prompts; the prompts are the human contribution and are
+recorded so that the two can be told apart.
+
+- Record all research-relevant user prompts verbatim on the `prompts` branch, with date,
+  model and reasoning level where known. Do not reconstruct missing metadata — record it
+  as unknown.
+- Associate prompts with the research branches and commit hashes they produced.
+- Commit parameters, random seeds, raw numerical results and interpretations, negative
+  results and failed hypotheses included.
+- Conduct new work on separate branches, leaving `main` unchanged unless explicitly
+  authorised.
+- Distinguish demonstrated results, theoretical predictions and speculation.
+- Before completing a task, verify that the corresponding prompts and results have been
+  committed, and report any failure to commit.
+
+A reader should treat the content accordingly: the arguments here were generated, not
+vouched for, and the claims carry status labels and falsifiers for that reason rather
+than as a stylistic habit.
+
 ## Review
 
 Critique of work in this repository is written as a review file under
