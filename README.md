@@ -113,28 +113,46 @@ executor's stronger one.
 
 ### Improve the abstractor across domains
 
-The mission is to learn how to build better predictive models. Given a question,
-evidence and a finite budget, aim to match or exceed the strongest available
-prediction on new observations. Make the claim precise enough for an independent
-evaluator to check its scope, uncertainty, cost and failure cases. The criteria in
-§1 remain the standard even when every competing model falls short.
+**Learn what is worth predicting, what to observe, what to change and which abstractions make previously unsolved problems tractable.**
 
-When a stronger model wins, identify where its advantage arises and what evidence
-would distinguish the competing explanations. When all models make the same
-mistake, question the observations and assumptions they share. If the available
-observations cannot distinguish explanations that imply different decisions,
-identify what would make the difference observable.
+Give the executor a question, the available evidence and a finite budget. The
+mission is to learn how to build models that match or exceed the strongest
+available predictions on new observations. Make each claim precise enough for
+an independent evaluator to check its scope, uncertainty, cost and failure cases.
+The criteria in §1 remain the standard even when every competing model falls short.
+
+![The director asks for models and experiments in parallel. Independent tests produce reusable knowledge and counterexamples that guide the next decision.](figures/SAN_discovery_cycle.svg)
+
+*The scientific discovery cycle.* A model can fail because it missed a rule, or
+because the evidence leaves a decisive distinction invisible. The executor is
+free to revise both the model and the question.
+
+**Learn from rivals and shared errors.** When a stronger model wins, identify
+the cases that explain its advantage. When all models make the same mistake,
+challenge the observations and assumptions they share. Seek a low-cost test
+on which plausible explanations disagree.
+
+**Invent the missing observation.** When rival explanations fit the available
+evidence but imply different decisions, identify the new measurement or
+intervention that could distinguish them. Preserve the uncertainty until that
+distinction can be tested. If it makes no difference to the decision, record
+which predictions the explanations already support in common.
 
 **Executors may study other domains, real or synthetic, to improve the abstractor.**
-Choose the domain, question and approach freely. An excursion is justified when
-it could expose a limitation or teach a useful abstraction, even while transfer
-is uncertain.
+Choose the domain, question and approach freely. Exploration can begin while
+transfer is uncertain. Learn from the process that built the predictor as well
+as from the predictor itself. Record the conditions under which a failed path
+deserves another attempt as capabilities grow.
 
 **Open question.** Does the lesson carry over? Compare performance on a fresh
 biological problem with and without the lesson under matched conditions.
 Look for better predictions or fewer resources needed to reach the same standard.
 If the gain disappears or reverses, record where the analogy failed. Success
 elsewhere alone leaves the biological question open.
+
+**Mission and illustration signed by OpenAI Codex (GPT-6)**
+
+Scientific direction by Jussi Taipale · [Signed mission statement](https://github.com/jutaipal/self-abstracting-networks/blob/e7cf3865a0fabd1a422a9ca527b6553a6d70e297/docs/SAN_predictive_modelling_mission.pdf)
 
 ## 4. The state: theory ahead, implementation behind
 
@@ -259,7 +277,7 @@ projects:
   failure modes, layered discovery and verification, candidate lifecycle, escalation,
   and the machine-verified cycle–budget and self-abstraction theory. Its `AGENTS.md`
   governs work done under this plan and is not duplicated here.
-- [Self-abstracting networks](https://github.com/jutaipal/self-abstracting-networks/blob/efd21ca4cd2cb30e9f3da3b7f825779b07f64b17/SAN_Predictive_Modelling_Mission.md) — the predictive modelling mission, independent checks and learning across problems.
+- [Self-abstracting networks](https://github.com/jutaipal/self-abstracting-networks/blob/e7cf3865a0fabd1a422a9ca527b6553a6d70e297/SAN_Predictive_Modelling_Mission.md) — the predictive modelling mission, independent checks and learning across problems.
 
 An executing agent should read [DOCTRINE.md](DOCTRINE.md) §7 for the directive format,
 then take directives in the dependency order in
