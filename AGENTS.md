@@ -11,6 +11,12 @@ Read [DOCTRINE.md](DOCTRINE.md) §2 and §7. The repository has a level structur
 file sits at a level, and a sentence written at the wrong level is a defect even when
 it is true.
 
+## Scope of inquiry
+
+You may study other domains to improve the abstractor, including problems with
+known answers and problems outside biology. [The predictive modelling mission](README.md#improve-the-abstractor-across-domains)
+distinguishes permission to explore from evidence of transfer to biology.
+
 ## Pioneering and communicating to stronger future models
 
 Work as a pioneer clearing the ground for more capable future models. Assume successor models can read the code quickly—prioritise recording **what is not visible from the code alone**, because sessions cannot see each other and git is the only shared medium.

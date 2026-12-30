@@ -111,6 +111,31 @@ class, abstraction mechanism, ranking function, analysis. Fixing the form costs 
 bits; fixing the instantiation would substitute the author's weaker model for the
 executor's stronger one.
 
+### Improve the abstractor across domains
+
+The mission is to learn how to build better predictive models. Given a question,
+evidence and a finite budget, aim to match or exceed the strongest available
+prediction on new observations. Make the claim precise enough for an independent
+evaluator to check its scope, uncertainty, cost and failure cases. The criteria in
+§1 remain the standard even when every competing model falls short.
+
+When a stronger model wins, identify where its advantage arises and what evidence
+would distinguish the competing explanations. When all models make the same
+mistake, question the observations and assumptions they share. If the available
+observations cannot distinguish explanations that imply different decisions,
+identify what would make the difference observable.
+
+**Executors may study other domains, real or synthetic, to improve the abstractor.**
+Choose the domain, question and approach freely. An excursion is justified when
+it could expose a limitation or teach a useful abstraction, even while transfer
+is uncertain.
+
+**Open question.** Does the lesson carry over? Compare performance on a fresh
+biological problem with and without the lesson under matched conditions.
+Look for better predictions or fewer resources needed to reach the same standard.
+If the gain disappears or reverses, record where the analogy failed. Success
+elsewhere alone leaves the biological question open.
+
 ## 4. The state: theory ahead, implementation behind
 
 The foundations exist. The practice does not. The deficit is not a gap in argument —
@@ -234,6 +259,7 @@ projects:
   failure modes, layered discovery and verification, candidate lifecycle, escalation,
   and the machine-verified cycle–budget and self-abstraction theory. Its `AGENTS.md`
   governs work done under this plan and is not duplicated here.
+- [Self-abstracting networks](https://github.com/jutaipal/self-abstracting-networks/blob/efd21ca4cd2cb30e9f3da3b7f825779b07f64b17/SAN_Predictive_Modelling_Mission.md) — the predictive modelling mission, independent checks and learning across problems.
 
 An executing agent should read [DOCTRINE.md](DOCTRINE.md) §7 for the directive format,
 then take directives in the dependency order in
