@@ -6,6 +6,11 @@
 
 **Open in biology.** The empirical issue is how much remains shared *after* supplying the genomes and previous discoveries. This bears on [P9 and P10](../../PROBLEMS.md#p9-minimal-description-of-cellular-context) and complements [H6 on discovery by scope](https://github.com/jutaipal/solving-biology/blob/95c0960ca2cf3d3412050e17df89a7207296e3f9/PRINCIPLES_OF_HOW.md). No biological directive was executed.
 
+## Further results
+
+* [Which discoveries come first?](Discovery.md) gives first-acceptance probabilities for a search that never sees the hierarchy.
+* [Does a complete explanation require two axiom systems?](Descriptions.md) separates exact and lossy descriptions and checks when formulas and graphs are interchangeable.
+
 ## A short question with a fixed standard of coverage
 
 > What is the next response in every species?

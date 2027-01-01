@@ -1,0 +1,31 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("one, two, three observations", [[4, 4, 4, 4], [16, 8, 4, 10], [64, 16, 4, 28]])
+("root wins, private wins, no winner", [40, 20, 4])
+("root weight, total weight for 0/1/2/4 checks",
+ [(1, 11), (1024, 2047), (1048576, 1398101), (1099511627776, 1172812402961)])
+("direct unfolding at 10 doublings", 2047)
+'Discovery.one_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.tier_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.head_to_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.blind_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.first_bad_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.hidden_exception' depends on axioms: [propext, Quot.sound]
+'Descriptions.either_pf' depends on axioms: [propext, Quot.sound]
+'Descriptions.one_decoder' does not depend on any axioms
+'Descriptions.reference_pf' depends on axioms: [propext, Quot.sound]
+'Descriptions.simulate' does not depend on any axioms
+'Descriptions.unique_shortest' does not depend on any axioms
+'Descriptions.change_reference' does not depend on any axioms
+'Descriptions.bounded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descriptions.exact_count_from_mass' depends on axioms: [propext, Quot.sound]
+'Descriptions.menu_pf' depends on axioms: [propext, Quot.sound]
+'Descriptions.menu_simulates' depends on axioms: [propext, Quot.sound]
+'Descriptions.menu_minima' depends on axioms: [propext, Quot.sound]
+'Descriptions.large_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descriptions.exactly_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descriptions.transfer' does not depend on any axioms
+'Descriptions.graph_to_formula' depends on axioms: [propext]
+'Descriptions.formula_to_graph' depends on axioms: [propext]
+'Descriptions.unfolding_size' depends on axioms: [propext, Quot.sound]
