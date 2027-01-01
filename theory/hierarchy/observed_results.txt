@@ -1,0 +1,22 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("bits for raw, parameter X, parameter Y, joint, separate", (33, 47, 27, 49, 37), 33, 27, 47, 49, 37)
+("observed diagonal", [0, 2, 2, 0])
+("distinct profiles for X and Y", 4, 2, 2, 4)
+'ObservedSplit.partial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.count_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.single_beats_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.lossy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedSplit.raw_cost' depends on axioms: [propext, Quot.sound]
+'ObservedSplit.select_min' depends on axioms: [propext, Quot.sound]
+'ObservedSplit.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitWitness.left_costs' depends on axioms: [propext, Quot.sound]
+'SplitWitness.right_costs' depends on axioms: [propext, Quot.sound]
+'SplitWitness.no_guarantee' depends on axioms: [propext, Quot.sound]
+'SplitWitness.distinguishing_query' depends on axioms: [propext, Quot.sound]
+Reproduced the exhaustive search and permutation controls.

@@ -8,6 +8,7 @@
 
 ## Further results
 
+* [Deriving a first split from the data](ObservedSplit.md) counts distinct responses, finds optimal flat partitions and proves why missing observations can reverse the choice.
 * [Does the first split determine how many rules we need?](FirstSplit.md) tests the algorithm–parameter split, prices all five partitions of three roles and separates the number of fields from the number of decoders.
 * [When do two flat representations pay?](Finite.md) forbids nesting, proves finite exact and lossy bit bounds, and prices the choice of a third format including translation work.
 * [Which discoveries come first?](Discovery.md) gives first-acceptance probabilities for a search that never sees the hierarchy.
