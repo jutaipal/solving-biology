@@ -11,6 +11,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "30e165d3985d53d5d552c2140f70fb0a3d8c8f59",
       "description": "Lean 4 proof of finite adaptive channel bounds for a hierarchy of unknown rules given genome strings, with counterexamples."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "ebcf2d2275f8466d9c4289558180ee66be232fca",
+      "description": "One-sentence explanation of the hierarchy result."
     }
   ],
   "prompts": [
@@ -29,6 +34,10 @@
     {
       "index": 4,
       "text": "lean4 proof, given the hierarchical structure of the unknown, and channel betwee the investigator and subject"
+    },
+    {
+      "index": 5,
+      "text": "OK, can you commit. What is the simple one sentence for humans?"
     }
   ]
 }
