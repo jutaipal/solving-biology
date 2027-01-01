@@ -8,6 +8,7 @@
 
 ## Further results
 
+* [The value of time, comparable measurements and exploration](ResearchValue.md) asks when faster delivery and more precise comparisons justify extra experiments and how the best exploration share changes.
 * [Which experiment should come next?](NextExperiment.md) proves an exact adaptive rule for minimising the worst-case number of measurements needed to select an optimal split.
 * [Deriving a first split from the data](ObservedSplit.md) counts distinct responses, finds optimal flat partitions and proves why missing observations can reverse the choice.
 * [Does the first split determine how many rules we need?](FirstSplit.md) tests the algorithm–parameter split, prices all five partitions of three roles and separates the number of fields from the number of decoders.

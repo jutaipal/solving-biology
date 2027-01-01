@@ -1,0 +1,58 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("fee, one-round delay loss, sequential, parallel", [(2, 1, 6, 7), (2, 2, 8, 8), (2, 3, 10, 9)])
+("horizon, exploration slots of four, value times 20",
+ [(3, 0, 80), (4, 1, 84), (5, 2, 96), (6, 2, 110), (7, 3, 128), (12, 4, 220)])
+("observations, aggregate marginal squares, cross product, difference SSE, sum SSE, wrong",
+ 64,
+ [("paired", 1280, 576, 128, 2432, 0),
+  ("separate", 1280, 0, 1280, 1280, 16),
+  ("reference", 256, 0, 256, 256, 4),
+  ("no drift", 128, 0, 128, 128, 0)])
+("four readings, contrast SSE x4, mean SSE x16, wrong",
+ [("paired twice", 256, 4864, 0), ("separate", 4864, 4864, 16), ("one run", 256, 9472, 0)])
+("harm, losses times 64 for paired, separate, reference", [(0, 256, 128, 256), (16, 256, 384, 320)])
+("allocation, value times 1280 for paired, separate, reference, paid reference",
+ [((false, false, false, false), 5120, 5120, 5120, 5120),
+  ((false, false, false, true), 4352, 4096, 4288, 4160),
+  ((false, false, true, false), 4864, 4352, 4736, 4608),
+  ((false, false, true, true), 4096, 3328, 3904, 3648),
+  ((false, true, false, false), 5376, 4608, 5184, 5056),
+  ((false, true, false, true), 4608, 3584, 4352, 4096),
+  ((false, true, true, false), 5120, 3840, 4800, 4544),
+  ((false, true, true, true), 4352, 2816, 3968, 3584),
+  ((true, false, false, false), 5888, 4864, 5632, 5504),
+  ((true, false, false, true), 5120, 3840, 4800, 4544),
+  ((true, false, true, false), 5632, 4096, 5248, 4992),
+  ((true, false, true, true), 4864, 3072, 4416, 4032),
+  ((true, true, false, false), 6144, 4352, 5696, 5440),
+  ((true, true, false, true), 5376, 3328, 4864, 4480),
+  ((true, true, true, false), 5888, 3584, 5312, 4928),
+  ((true, true, true, true), 5120, 2560, 4480, 3968)])
+'PairedBlocks.same_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedBlocks.replication' does not depend on any axioms
+'ValueOfTime.no_other_signal' depends on axioms: [propext]
+'ValueOfTime.scientific_goal' depends on axioms: [propext, Quot.sound]
+'ValueOfTime.both_correct' depends on axioms: [propext]
+'ValueOfTime.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValueOfTime.time_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValueOfTime.serial_gate' does not depend on any axioms
+'Exploration.expand_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.portfolio' depends on axioms: [propext, Quot.sound]
+'Exploration.changing_horizon' depends on axioms: [propext]
+'Exploration.unique_half' does not depend on any axioms
+'Exploration.bundle' depends on axioms: [propext]
+'ContrastPrecision.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContrastPrecision.contrast_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContrastPrecision.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContrastPrecision.reference' depends on axioms: [propext, Quot.sound]
+'ContrastPrecision.affine_ambiguity' depends on axioms: [propext]
+'PrecisionChoice.weight' does not depend on any axioms
+'PrecisionChoice.unbiased' does not depend on any axioms
+'PrecisionChoice.ledger' does not depend on any axioms
+'PrecisionChoice.equal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecisionChoice.reference_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecisionChoice.economic_switch' does not depend on any axioms
+'ExplorationPrecision.both_signs' does not depend on any axioms
+'ExplorationPrecision.precision_changes_share' does not depend on any axioms
+'ExplorationPrecision.baseline' does not depend on any axioms
