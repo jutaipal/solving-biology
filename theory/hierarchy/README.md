@@ -1,6 +1,8 @@
 # How long is an answer about every species?
 
-**Lean 4–proved under the assumptions below.** A single fact can settle a prediction for every species. As the remaining unknowns become more local, the shortest answer that covers every species grows. In the model below, each step down the tree multiplies the cost by the branching factor. One more shared law can remove that increase entirely.
+> As we move from shared rules to species-specific details, a short question that once needed one answer may need a million.
+
+**Lean 4–proved under the assumptions below.** In the model below, each step down the tree multiplies the cost by the branching factor. One more shared law can remove that increase entirely.
 
 **Open in biology.** The empirical issue is how much remains shared *after* supplying the genomes and previous discoveries. This bears on [P9 and P10](../../PROBLEMS.md#p9-minimal-description-of-cellular-context) and complements [H6 on discovery by scope](https://github.com/jutaipal/solving-biology/blob/95c0960ca2cf3d3412050e17df89a7207296e3f9/PRINCIPLES_OF_HOW.md). No biological directive was executed.
 
