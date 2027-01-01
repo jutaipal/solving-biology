@@ -36,6 +36,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "91d8d1e22b8f9533edcfe22a661a00e0515222d5",
       "description": "Data-driven finite parameter classes and optimal flat layout bounds in Lean, an incomplete-data impossibility proof, and exhaustive synthetic partition searches with controls."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "41da9714a48e051ee9270db648fa19ba277cb71d",
+      "description": "Lean 4 minimax selector for adaptive experiments on incomplete observations. Includes sharp one-, two- and twelve-question examples, ties and impossibility."
     }
   ],
   "prompts": [
@@ -94,6 +99,10 @@
     {
       "index": 14,
       "text": "but can you prove when the original split into algorithm and parameters is optimal, without assuming beforehand what changes independently? can you derive the optimal first split from the data itself?"
+    },
+    {
+      "index": 15,
+      "text": "OK, but given incomplete data, can you prove in Lean4 how to choose the next experiment to identify the optimal split with the minimum number of questions?"
     }
   ]
 }
