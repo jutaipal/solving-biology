@@ -1,0 +1,40 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("records, literal store bits", 1032, 33024)
+("lookup errors, counts from 0 to 8", [1032, 0, 0, 0, 0, 0, 0, 0, 0])
+("lossy errors, counts from 0 to 8", [8, 0, 1024, 0, 0, 0, 0, 0, 0])
+("all cross distances, counts from 0 to 8", [0, 0, 0, 0, 0, 0, 128, 1792, 6272])
+("bits and work, MG, literal+math, literal+graph, literal only", [(15, 23), (37, 18), (44, 20), (64, 16)])
+("matrix work, single M, single G, mixed", 132, 192, 118)
+("setup, C, MC, GC, MGC, best",
+ [(0, 111, 97, 119, 105, 97),
+  (12, 123, 109, 131, 117, 109),
+  (13, 124, 110, 132, 118, 110),
+  (15, 126, 112, 134, 120, 112),
+  (20, 131, 117, 139, 125, 117),
+  (21, 132, 118, 140, 126, 118),
+  (22, 133, 119, 141, 127, 118)])
+'Flat.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.separated' depends on axioms: [propext, Quot.sound]
+'Flat.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.fixed_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.flat_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.direct_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.finite_counters' depends on axioms: [propext, Quot.sound]
+'Flat.two_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.tolerance_control' depends on axioms: [propext, Quot.sound]
+'Flat.table_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.lossy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.lossy_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.router_optimum' depends on axioms: [propext, Quot.sound]
+'Portfolio.pair_beats_best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.separating_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.addition_stops_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.all_additions_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.no_third_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Portfolio.replacement_floor' depends on axioms: [propext, Quot.sound]
+'MatrixGraph.translation_exact' depends on axioms: [propext, Quot.sound]
+'MatrixGraph.budget_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixGraph.fixed_pair_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixGraph.global_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixGraph.replacement_witness' depends on axioms: [propext]
+'MatrixGraph.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

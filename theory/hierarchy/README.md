@@ -8,6 +8,7 @@
 
 ## Further results
 
+* [When do two flat representations pay?](Finite.md) forbids nesting, proves finite exact and lossy bit bounds, and prices the choice of a third format including translation work.
 * [Which discoveries come first?](Discovery.md) gives first-acceptance probabilities for a search that never sees the hierarchy.
 * [Does a complete explanation require two axiom systems?](Descriptions.md) separates exact and lossy descriptions and checks when formulas and graphs are interchangeable.
 
