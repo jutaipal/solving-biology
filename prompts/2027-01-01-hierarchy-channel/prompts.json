@@ -1,0 +1,34 @@
+{
+  "session": "2027-01-01-hierarchy-channel",
+  "date": "2027-01-01",
+  "timezone": "Europe/London",
+  "repository": "jutaipal/solving-biology",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": "unknown",
+  "human_contribution": "Verbatim research prompts. Codex wrote the formalisation, checks and explanation.",
+  "produced": [
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "30e165d3985d53d5d552c2140f70fb0a3d8c8f59",
+      "description": "Lean 4 proof of finite adaptive channel bounds for a hierarchy of unknown rules given genome strings, with counterexamples."
+    }
+  ],
+  "prompts": [
+    {
+      "index": 1,
+      "text": "can you look at \n[https://github.com/jutaipal/solving-biology](https://github.com/jutaipal/solving-biology)\ncan you prove that in a field of science, when discoveries are made, initially short questions can yield short answers with massive explanatory power. Soon these are exhausted, and even short questions will have long answers? think shannon et cetera"
+    },
+    {
+      "index": 2,
+      "text": "think of the system, it is hierarchical, with molecular biology being common, and eventually every species having its particulars."
+    },
+    {
+      "index": 3,
+      "text": "and the system being described with sets of long strings, the genomes of each species"
+    },
+    {
+      "index": 4,
+      "text": "lean4 proof, given the hierarchical structure of the unknown, and channel betwee the investigator and subject"
+    }
+  ]
+}
