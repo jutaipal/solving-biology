@@ -16,6 +16,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "ebcf2d2275f8466d9c4289558180ee66be232fca",
       "description": "One-sentence explanation of the hierarchy result."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "5cfb27bf564d1d3ea5a4bce49f58bbd9e5cf7eca",
+      "description": "Blind discovery order, exact and lossy description multiplicity, limits on the two-system conjecture, and formula–graph equivalence."
     }
   ],
   "prompts": [
@@ -38,6 +43,14 @@
     {
       "index": 5,
       "text": "OK, can you commit. What is the simple one sentence for humans?"
+    },
+    {
+      "index": 6,
+      "text": "but can you prove that the short answers with high explanatory power are found first, even if the investigator does not know the hierarchy?"
+    },
+    {
+      "index": 7,
+      "text": "OK can you also prove that for every non-trivial system, the optimal (lossy?) compression requires two axiomatic systems? and see if math and graph are special, or is there infinite or finite number of short axiomatic systems that can do that. try to Kolmogorov the whole thing"
     }
   ]
 }
