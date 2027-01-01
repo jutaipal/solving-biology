@@ -31,6 +31,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "dd67f2bcbf564a9198f112316145fbcad539d1ee",
       "description": "SAN algorithm and parameter split, finite relabelling and capacity proofs, a strict three-table optimum and packed-table control, and all five partitions of three roles."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "91d8d1e22b8f9533edcfe22a661a00e0515222d5",
+      "description": "Data-driven finite parameter classes and optimal flat layout bounds in Lean, an incomplete-data impossibility proof, and exhaustive synthetic partition searches with controls."
     }
   ],
   "prompts": [
@@ -85,6 +90,10 @@
     {
       "index": 13,
       "text": "and does 2 follow from the \"original split\" as described in the header to SAN repo. So if we cut to 3 first, then the number of axiomatic sets becomes larger? 3 or some function of 3. is first separating to 2 optimal?"
+    },
+    {
+      "index": 14,
+      "text": "but can you prove when the original split into algorithm and parameters is optimal, without assuming beforehand what changes independently? can you derive the optimal first split from the data itself?"
     }
   ]
 }
