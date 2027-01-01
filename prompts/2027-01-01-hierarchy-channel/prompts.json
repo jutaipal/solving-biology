@@ -46,6 +46,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "81e4e03f5add6d857f4cfa6875670a2e86cf14d2",
       "description": "Finite welfare thresholds for parallel experiments, paired measurement precision, calibration costs and exploration allocations, with links to solving-biology and composable-science."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "391b721188424bf29bc41fcfb10e957c5426133f",
+      "description": "Lean 4 joint adaptive design from completed tables and pilot observations. Proves optimality within time and budget and shows that exact complexity and incomplete data alone do not identify the allocation."
     }
   ],
   "prompts": [
@@ -116,6 +121,10 @@
     {
       "index": 17,
       "text": "but consider the precision loss if experiments are separate, look at my other repos like solving biology and composable science"
+    },
+    {
+      "index": 18,
+      "text": "OK, but can you derive in Lean4 from the data itself the optimal number of experiments to do in parallel, which ones to combine and what % to invest in exploration, given time t and a fixed budget? given the complexity of the generating system"
     }
   ]
 }
