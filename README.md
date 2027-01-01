@@ -27,6 +27,7 @@ first wide experiment it commissions.
 | [DOCTRINE.md](DOCTRINE.md) | 0–1 | command form, levels of abstraction, friction, fog, point of main effort |
 | [TERRAIN.md](TERRAIN.md) | 2 | the ladder of maps that must exist, layer by layer, with current status |
 | [PROBLEMS.md](PROBLEMS.md) | 1–2 | 23 open problems, stated so that a solution is recognisable |
+| [Hierarchy and information](theory/hierarchy/README.md) | 1 | Lean 4 bounds on how much a field-wide answer costs as shared rules give way to local ones |
 | [DIRECTIVES/](DIRECTIVES/) | 4–5 | mission orders: intent, objective, falsifier, released freedoms |
 | [cycle_budget.py](cycle_budget.py) | 3 | the width and cycle computation, with its own falsification tests |
 | [RESULTS.txt](RESULTS.txt) | 3 | that computation's output |

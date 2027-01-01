@@ -1,0 +1,24 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("four leaves, distinct maps by depth", [2, 4, 16])
+("same tree, shared selector", [2, 2, 2])
+("1024 leaves, answer bits", [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024])
+("1024 leaves, cumulative bits", [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047])
+("1024 leaves, species per selector", [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1])
+'Hierarchy.channel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cladeCodec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.level_channel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.genome_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.local_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.level_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hierarchy_channel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.optimal_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.marginal_ratio' depends on axioms: [propext, Quot.sound]
+'Hierarchy.strictly_growing' depends on axioms: [propext, Quot.sound]
+'Hierarchy.endpoints' depends on axioms: [propext, Quot.sound]
+'Hierarchy.reach' depends on axioms: [propext, Quot.sound]
+'Hierarchy.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.level_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hierarchy_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.genome_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.shared_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.dna_strings' depends on axioms: [propext, Classical.choice, Quot.sound]
