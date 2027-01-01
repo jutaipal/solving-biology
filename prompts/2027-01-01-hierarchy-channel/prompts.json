@@ -41,6 +41,11 @@
       "branch": "hierarchy-channel-bounds",
       "commit": "41da9714a48e051ee9270db648fa19ba277cb71d",
       "description": "Lean 4 minimax selector for adaptive experiments on incomplete observations. Includes sharp one-, two- and twelve-question examples, ties and impossibility."
+    },
+    {
+      "branch": "hierarchy-channel-bounds",
+      "commit": "81e4e03f5add6d857f4cfa6875670a2e86cf14d2",
+      "description": "Finite welfare thresholds for parallel experiments, paired measurement precision, calibration costs and exploration allocations, with links to solving-biology and composable-science."
     }
   ],
   "prompts": [
@@ -103,6 +108,14 @@
     {
       "index": 15,
       "text": "OK, but given incomplete data, can you prove in Lean4 how to choose the next experiment to identify the optimal split with the minimum number of questions?"
+    },
+    {
+      "index": 16,
+      "text": "also, minimal # of experiments is classical flaw. for maximum economic utility, we need to invest a given % to exploration. if each experiment takes time t, it is obvious that this violates the purpose of science, in the sense that we believe that it is to benefit humanity"
+    },
+    {
+      "index": 17,
+      "text": "but consider the precision loss if experiments are separate, look at my other repos like solving biology and composable science"
     }
   ]
 }
