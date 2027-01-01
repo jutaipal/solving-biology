@@ -8,6 +8,7 @@
 
 ## Further results
 
+* [Which experiments belong together?](JointDesign.md) derives parallel runs, grouping and exploration spending jointly from completed tables and pilot observations. It also proves why the exact complexity alone cannot determine the allocation.
 * [The value of time, comparable measurements and exploration](ResearchValue.md) asks when faster delivery and more precise comparisons justify extra experiments and how the best exploration share changes.
 * [Which experiment should come next?](NextExperiment.md) proves an exact adaptive rule for minimising the worst-case number of measurements needed to select an optimal split.
 * [Deriving a first split from the data](ObservedSplit.md) counts distinct responses, finds optimal flat partitions and proves why missing observations can reverse the choice.

@@ -1,0 +1,202 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+("common pilot, bits, winning decisions",
+ [([0, 2, 2, 0], 27, SplitWitness.Plan.paramY),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 25, SplitWitness.Plan.separate)])
+("alternative pilot, bits, winning decisions",
+ [([0, 2, 2, 0], 27, SplitWitness.Plan.paramY),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 29, SplitWitness.Plan.joint),
+  ([0, 2, 2, 0], 25, SplitWitness.Plan.separate)])
+("records and responses",
+ [(0, (0, 0, 0), 27, SplitWitness.Plan.paramY),
+  (1, (0, 0, 2), 29, SplitWitness.Plan.joint),
+  (2, (0, 2, 0), 29, SplitWitness.Plan.joint),
+  (3, (0, 2, 2), 29, SplitWitness.Plan.joint),
+  (4, (2, 0, 2), 25, SplitWitness.Plan.separate),
+  (5, (2, 2, 0), 29, SplitWitness.Plan.joint)])
+("duration, budget, data, ((spend, funds), total benefit, optimal roots), per-case ((rounds, spend), benefit)",
+ [(1,
+   5,
+   [0, 1, 2, 3, 4],
+   ((14, 25), 124, [Sum.inr [JointData.Block.ab]]),
+   [((2, 4), 23), ((2, 4), 23), ((1, 2), 26), ((1, 2), 26), ((1, 2), 26)]),
+  (2,
+   5,
+   [0, 1, 2, 3, 4],
+   ((14, 25), 117, [Sum.inr [JointData.Block.ab]]),
+   [((2, 4), 21), ((2, 4), 21), ((1, 2), 25), ((1, 2), 25), ((1, 2), 25)]),
+  (3,
+   5,
+   [0, 1, 2, 3, 4],
+   ((14, 25), 110, [Sum.inr [JointData.Block.ab], Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((2, 4), 19), ((2, 4), 19), ((1, 2), 24), ((1, 2), 24), ((1, 2), 24)]),
+  (4,
+   5,
+   [0, 1, 2, 3, 4],
+   ((20, 25), 105, [Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((1, 4), 21), ((1, 4), 21), ((1, 4), 21), ((1, 4), 21), ((1, 4), 21)]),
+  (5,
+   5,
+   [0, 1, 2, 3, 4],
+   ((20, 25), 100, [Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((1, 4), 20), ((1, 4), 20), ((1, 4), 20), ((1, 4), 20), ((1, 4), 20)]),
+  (6,
+   5,
+   [0, 1, 2, 3, 4],
+   ((0, 25), 97, [Sum.inl (SplitWitness.Plan.joint)]),
+   [((0, 0), 5), ((0, 0), 29), ((0, 0), 29), ((0, 0), 29), ((0, 0), 5)])])
+("after first round at t=1",
+ [(0, [0], Sum.inr [JointData.Block.c]),
+  (1, [0], Sum.inr [JointData.Block.c]),
+  (2, [2], Sum.inl (SplitWitness.Plan.joint)),
+  (3, [2], Sum.inl (SplitWitness.Plan.joint)),
+  (4, [-2], Sum.inl (SplitWitness.Plan.separate))])
+("each first choice with best continuations, total benefit and spend at t=3",
+ [(Sum.inl (SplitWitness.Plan.joint), 97, 0),
+  (Sum.inl (SplitWitness.Plan.raw), 25, 0),
+  (Sum.inl (SplitWitness.Plan.paramX), 25, 0),
+  (Sum.inl (SplitWitness.Plan.paramY), 49, 0),
+  (Sum.inl (SplitWitness.Plan.separate), 49, 0),
+  (Sum.inr [JointData.Block.a], 99, 10),
+  (Sum.inr [JointData.Block.b], 87, 16),
+  (Sum.inr [JointData.Block.c], 95, 20),
+  (Sum.inr [JointData.Block.ab], 110, 14),
+  (Sum.inr [JointData.Block.ac], 105, 16),
+  (Sum.inr [JointData.Block.bc], 100, 18),
+  (Sum.inr [JointData.Block.a, JointData.Block.b], 89, 20),
+  (Sum.inr [JointData.Block.a, JointData.Block.c], 89, 20),
+  (Sum.inr [JointData.Block.b, JointData.Block.c], 89, 20),
+  (Sum.inr [JointData.Block.ab, JointData.Block.c], 110, 20),
+  (Sum.inr [JointData.Block.ac, JointData.Block.b], 89, 20),
+  (Sum.inr [JointData.Block.bc, JointData.Block.a], 89, 20)])
+("alternative response law",
+ 4,
+ 5,
+ [0, 2, 2, 5, 4],
+ ((10, 25), 115, [Sum.inr [JointData.Block.bc]]),
+ [((1, 2), 23), ((1, 2), 23), ((1, 2), 23), ((1, 2), 23), ((1, 2), 23)])
+("complexity cap 27",
+ 4,
+ 5,
+ [0, 4],
+ ((4, 10),
+  46,
+  [Sum.inr [JointData.Block.a],
+   Sum.inr [JointData.Block.c],
+   Sum.inr [JointData.Block.ab],
+   Sum.inr [JointData.Block.bc]]),
+ [((1, 2), 23), ((1, 2), 23)])
+("extra pilot B-A=2", 4, 5, [2, 3], ((0, 10), 58, [Sum.inl (SplitWitness.Plan.joint)]), [((0, 0), 29), ((0, 0), 29)])
+("vary budget at t=4",
+ [(4,
+   1,
+   [0, 1, 2, 3, 4],
+   ((0, 5), 77, [Sum.inl (SplitWitness.Plan.joint)]),
+   [((0, 0), 1), ((0, 0), 25), ((0, 0), 25), ((0, 0), 25), ((0, 0), 1)]),
+  (4,
+   2,
+   [0, 1, 2, 3, 4],
+   ((0, 10), 82, [Sum.inl (SplitWitness.Plan.joint)]),
+   [((0, 0), 2), ((0, 0), 26), ((0, 0), 26), ((0, 0), 26), ((0, 0), 2)]),
+  (4,
+   3,
+   [0, 1, 2, 3, 4],
+   ((0, 15), 87, [Sum.inl (SplitWitness.Plan.joint)]),
+   [((0, 0), 3), ((0, 0), 27), ((0, 0), 27), ((0, 0), 27), ((0, 0), 3)]),
+  (4,
+   4,
+   [0, 1, 2, 3, 4],
+   ((20, 20), 100, [Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((1, 4), 20), ((1, 4), 20), ((1, 4), 20), ((1, 4), 20), ((1, 4), 20)]),
+  (4,
+   5,
+   [0, 1, 2, 3, 4],
+   ((20, 25), 105, [Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((1, 4), 21), ((1, 4), 21), ((1, 4), 21), ((1, 4), 21), ((1, 4), 21)]),
+  (4,
+   6,
+   [0, 1, 2, 3, 4],
+   ((20, 30), 110, [Sum.inr [JointData.Block.ab, JointData.Block.c]]),
+   [((1, 4), 22), ((1, 4), 22), ((1, 4), 22), ((1, 4), 22), ((1, 4), 22)])])
+Raw tables matched for all six durations and both exact-length populations.
+("27 bits, informative",
+ some ((4, 10),
+  46,
+  [Sum.inr [JointData.Block.b],
+   Sum.inr [JointData.Block.c],
+   Sum.inr [JointData.Block.ab],
+   Sum.inr [JointData.Block.ac]]),
+ "27 bits, uninformative",
+ some ((0, 10), 34, [Sum.inl (SplitWitness.Plan.paramX), Sum.inl (SplitWitness.Plan.paramY)]))
+'JointTables.computed' depends on axioms: [propext, Quot.sound]
+'JointTables.retained' depends on axioms: [propext, Quot.sound]
+'JointTables.earns' depends on axioms: [propext, Quot.sound]
+'JointTables.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExact.complexity_exact' depends on axioms: [propext, Quot.sound]
+'JointExact.invisible' depends on axioms: [propext, Quot.sound]
+'JointExact.learn' depends on axioms: [propext, Quot.sound]
+'JointExact.deploy' depends on axioms: [propext, Quot.sound]
+'JointExact.no_rule' depends on axioms: [propext, Quot.sound]
+'JointSearch.Model.optimal_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSearch.Model.roots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSearch.Model.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSearch.Model.bounded_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointData.complete' depends on axioms: [propext]
+'JointData.offset' depends on axioms: [propext, Quot.sound]
+'JointData.measured_bits' depends on axioms: [propext, Quot.sound]
+'JointData.compatible' depends on axioms: [propext, Quot.sound]
+'JointData.benefit' depends on axioms: [propext, Quot.sound]
+'JointData.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExample.fast' depends on axioms: [propext]
+'JointExample.tie' depends on axioms: [propext]
+'JointExample.parallel' depends on axioms: [propext]
+'JointExample.too_late' depends on axioms: [propext]
+'JointExample.different' depends on axioms: [propext]
+'JointExample.tighter' depends on axioms: [propext]
+'JointExample.resolved' depends on axioms: [propext]
+'JointExample.unsupported' depends on axioms: [propext]
+'JointExample.equal_information' depends on axioms: [propext]
+'JointExample.not_identified' depends on axioms: [propext]
+Independent enumeration. Each result lists summed benefit, first design and summed spend.
+Budget per case 5 horizon 24 population size 5
+t 1 (124, [('AB', 14)])
+t 2 (117, [('AB', 14)])
+t 3 (110, [('AB', 14), ('AB+C', 20)])
+t 4 (105, [('AB+C', 20)])
+t 5 (100, [('AB+C', 20)])
+t 6 (97, [('stop J', 0)])
+t 7 (97, [('stop J', 0)])
+t 8 (97, [('stop J', 0)])
+t 9 (97, [('stop J', 0)])
+t 10 (97, [('stop J', 0)])
+t 11 (97, [('stop J', 0)])
+t 12 (97, [('stop J', 0)])
+t 13 (97, [('stop J', 0)])
+t 14 (97, [('stop J', 0)])
+t 15 (97, [('stop J', 0)])
+t 16 (97, [('stop J', 0)])
+t 17 (97, [('stop J', 0)])
+t 18 (97, [('stop J', 0)])
+t 19 (97, [('stop J', 0)])
+t 20 (97, [('stop J', 0)])
+t 21 (97, [('stop J', 0)])
+t 22 (97, [('stop J', 0)])
+t 23 (97, [('stop J', 0)])
+t 24 (97, [('stop J', 0)])
+t 25 (97, [('stop J', 0)])
+alternative archive at t=4 (115, [('BC', 10)])
+cap 27 at t=4 (46, [('A', 4), ('AB', 4), ('BC', 4), ('C', 4)])
+one run per round at t=4 (103, [('AB', 14)])
+single targets only at t=4 (97, [('stop J', 0)])
+budget 1 at t=4 (77, [('stop J', 0)])
+budget 2 at t=4 (82, [('stop J', 0)])
+budget 3 at t=4 (87, [('stop J', 0)])
+budget 4 at t=4 (100, [('AB+C', 20)])
+budget 5 at t=4 (105, [('AB+C', 20)])
+budget 6 at t=4 (110, [('AB+C', 20)])
+independent labels at t=1 (485, [('stop J', 0)])
+All checks passed.
